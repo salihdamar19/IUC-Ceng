@@ -56,7 +56,7 @@ Bu sıra tahmin: "final" klasöründe DS5-DS11 var ve hocanın çözdüğü DS-S
 - Eksik: shift register ve PAL için ders notu bulamadım.
 
 **NYP.** Vizede hoca vaka ve kod yorumu soruyordu: %70 teori, %30 lab, açık not. Finalde de böyle mi, duyuruya bak.
-- Eksik: 8-14. hafta sunumları (EF Core, LINQ, async, Web API, mimari).
+- Eksik: 10-14. hafta sunumları (async, Web API, mimari, performans).
 
 **Olasılık.** Vizede 1 yaprak formül kâğıdı, hesap makinesi ve Z tablosu serbestti. Z tablosu finalde de kullanılacak.
 - Eksik: Bölüm 8'den sonrası işlendiyse notları.
@@ -78,6 +78,6 @@ Bu sıra tahmin: "final" klasöründe DS5-DS11 var ve hocanın çözdüğü DS-S
 - [ ] Devreler: hesap makinesini çantaya koy, formül kâğıdı serbest mi sor
 - [x] Diferansiyel vize sonrası konu listesi
 - [ ] Diferansiyel ders notu ya da çıkmış final bul, sınavda Laplace tablosu verilecek mi sor
-- [ ] En geç 25 Aralık: NYP 8-14. hafta sunumlarını indir
+- [ ] NYP 10-14. hafta sunumlarını indir (8 ve 9 geldi)
 - [ ] En geç 25 Aralık: Olasılık Bölüm 8 sonrası ve Veri Yapıları hash notlarını bul
 - [ ] Olasılık Z tablosunu bul
