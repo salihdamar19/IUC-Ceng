@@ -1,0 +1,8 @@
+Vize sonrası işlediğimiz konular bildiğim kadarıyla şu şekilde:
+- Homogeneous Equations 
+- Super Position Principle (for Homogeneous Equations)
+- Linear Dependecy /Independency (Wronskian of functions)
+- Homogeneous Equations with Constant Coefficients
+- Particular Solutions
+- Variation of Parameters Method
+- Laplace transform.

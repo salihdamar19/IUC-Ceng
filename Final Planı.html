@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Planı</title>
+<meta name="claude:search" content="28-31 Aralık final sınavları için gün gün, tiklenebilir çalışma planı. Üstte sınav tarihleri, salonlar ve kalan gün, altında saatli çalışma listesi ve ilerleme çubuğu var. Sınav programı, ders çalışma takvimi, yapılacaklar listesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#EEF1F4,#0F161D);--surface:light-dark(#fff,#17212B);--fg:light-dark(#14202B,#E6ECF1);--muted:light-dark(#55626E,#98A6B3);--line:light-dark(#D8DEE4,#2A3745);
+--exam:light-dark(#C8321E,#FF8B75);--exambg:light-dark(#FBE9E5,#3A1D18);
+--c-nyp:light-dark(#B56F08,#F0B34A);--c-ol:light-dark(#0E8A7D,#4FD1C0);--c-de:light-dark(#7A4FC4,#B394F2);--c-vy:light-dark(#4A8A1F,#8FD45A);
+--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Archivo,system-ui,"Segoe UI",sans-serif;padding:28px 16px 56px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+h1{margin:0 0 6px;font-size:clamp(32px,7vw,42px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+p{margin:0}.sub,.note,footer{color:var(--muted)}.note{font-size:15px}footer{font-size:14px}
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.chip.next{background:var(--exambg);border-color:var(--exam)}
+.name{font-weight:700;display:flex;align-items:center;gap:8px}
+.when{font:14px/1.5 var(--mono);color:var(--muted)}
+.left{font-size:15px;font-weight:700;color:var(--exam);margin-top:4px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;background:var(--cc)}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:8px}
+.top span:last-child{font:14px var(--mono);color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--fg);transition:width .25s}
+#note{margin-top:8px;font-size:14px;color:var(--muted)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+h2{margin:0;font-size:20px;font-weight:700}
+.date{font:14px var(--mono);color:var(--muted)}
+.today{font-size:13px;font-weight:700;background:var(--fg);color:var(--bg);padding:1px 9px;border-radius:999px}
+.rows{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.row{font:inherit;color:inherit;text-align:start;width:100%;min-height:46px;display:grid;grid-template-columns:24px 48px 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 12px;cursor:pointer}
+.row.free{grid-template-columns:24px 1fr}
+.row:focus-visible{outline:3px solid var(--c-de);outline-offset:2px}
+.time{font:14px/1.6 var(--mono);color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-inline-end:6px}
+.box{width:22px;height:22px;border:2px solid var(--muted);border-radius:5px;display:grid;place-content:center}
+.done .box{background:var(--fg);border-color:var(--fg)}
+.done .box::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.done .txt{color:var(--muted);text-decoration:line-through}
+.exam{cursor:default;background:var(--exambg);border-color:var(--exam);grid-template-columns:48px 1fr;font-weight:700}
+.exam .time{color:var(--exam)}
+.pill{font-size:13px;font-weight:800;background:var(--exam);color:var(--bg);padding:1px 8px;border-radius:4px;margin-inline-end:8px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Final Planı</h1><p class="sub">Dört gün üst üste dört sınav. Bitirdiğin işe dokun, tiklenir.</p></header>
+<section class="exams" id="exams" aria-label="Sınavlar"></section>
+<section aria-label="İlerleme">
+<div class="top"><span>İlerleme</span><span id="count"></span></div>
+<div class="bar"><i id="fill"></i></div>
+<p id="note" hidden></p>
+</section>
+<div class="wrap" id="days" style="width:100%"></div>
+<footer>Çalışma saatleri öneridir. Sınav saatleri ve salonlar sınav programından alındı.</footer>
+</div>
+<script>
+{
+const C={nyp:["NYP","NYP"],ol:["Olasılık","OLS"],de:["Diferansiyel","DE"],vy:["Veri Yapıları","VY"]};
+const EXAMS=[
+ {c:"nyp",d:"2026-12-28",g:"Pzt 28 Aralık",t:"15.20-16.35",s:"K-B03 / K-B07"},
+ {c:"ol",d:"2026-12-29",g:"Sal 29 Aralık",t:"14.00-15.15",s:"K-B04"},
+ {c:"de",d:"2026-12-30",g:"Çar 30 Aralık",t:"11.10-12.25",s:"K-B01 / K-Z06"},
+ {c:"vy",d:"2026-12-31",g:"Per 31 Aralık",t:"11.10-12.25",s:"K-B01 / K-Z06"}];
+const DAYS=[
+ {h:"Eksik dosyalar",n:"Bunları en geç bu akşam bul, ders klasörlerine at.",it:[
+  {id:"x1",c:"nyp",x:"8-14. hafta sunumları (EF Core, LINQ, async, Web API, mimari)"},
+  {id:"x2",c:"ol",x:"Bölüm 8'den sonrası işlendiyse notları, bir de Z tablosu"},
+  {id:"x3",c:"vy",x:"Hash notu"},
+  {id:"x4",c:"de",x:"Ders notu ya da çıkmış final. Sınavda Laplace tablosu veriliyor mu, sor"}]},
+ {h:"Cuma",d:"2026-12-25",g:"25 Aralık",n:"NYP günü.",it:[
+  {id:"a1",c:"nyp",t:"15.00",x:"Tasarım kalıpları: hangi soruda hangisi, UML ve kodu"},
+  {id:"a2",c:"nyp",t:"17.30",x:"SOLID ve clean code, eski sınavdaki kodları düzelt"},
+  {id:"a3",c:"nyp",t:"20.00",x:"EF Core ve LINQ (sunumlar gelince)"}]},
+ {h:"Cumartesi",d:"2026-12-26",g:"26 Aralık",it:[
+  {id:"b1",c:"nyp",t:"10.00",x:"async/await, Web API, Repository, katmanlı mimari"},
+  {id:"b2",c:"ol",t:"14.00",x:"Bölüm 5 ve 6: rasgele değişkenler, kesikli dağılımlar"},
+  {id:"b3",c:"vy",t:"17.00",x:"BST, recursive find_min, AVL ekleme"},
+  {id:"b4",c:"de",t:"20.00",x:"Vize tekrarı: ayrılabilir, homojen, lineer, tam, Bernoulli, tekil çözüm"}]},
+ {h:"Pazar",d:"2026-12-27",g:"27 Aralık",it:[
+  {id:"c1",c:"de",t:"10.00",x:"Süperpozisyon, Wronskian, sabit katsayılı homojen denklemler"},
+  {id:"c2",c:"de",t:"12.30",x:"Özel çözüm ve parametrelerin değişimi"},
+  {id:"c3",c:"ol",t:"15.00",x:"Bölüm 7 ve 8, formül kâğıdını hazırla"},
+  {id:"c4",c:"nyp",t:"20.00",x:"Süreli vaka sorusu: kalıp seç, UML çiz, kodunu yaz"}]},
+ {h:"Pazartesi",d:"2026-12-28",g:"28 Aralık",it:[
+  {id:"d1",c:"nyp",t:"10.00",x:"Son tekrar: kalıp tablosu, SOLID, yanlışların"},
+  {ex:1,t:"15.20",x:"Nesneye Yönelik Programlama"},
+  {id:"d2",c:"ol",t:"18.00",x:"Karışık soru çöz"},
+  {id:"d3",c:"de",t:"20.30",x:"Laplace dönüşümü"}]},
+ {h:"Salı",d:"2026-12-29",g:"29 Aralık",it:[
+  {id:"e1",c:"ol",t:"09.30",x:"Formül kâğıdı, Z tablosu, yanlışların"},
+  {ex:1,t:"14.00",x:"Olasılık Teorisi ve İstatistik"},
+  {id:"e2",c:"de",t:"17.00",x:"Eski sınav tarzı karışık soru"}]},
+ {h:"Çarşamba",d:"2026-12-30",g:"30 Aralık",it:[
+  {id:"f1",c:"de",t:"08.30",x:"Formüller ve Laplace tablosu"},
+  {ex:1,t:"11.10",x:"Differential Equations"},
+  {id:"f2",c:"vy",t:"14.00",x:"Graf, komşuluk matrisi, Dijkstra"},
+  {id:"f3",c:"vy",t:"16.30",x:"Hash ve min heap kodu"},
+  {id:"f4",c:"vy",t:"20.00",x:"Geçen yılın finalini süre tutarak çöz"}]},
+ {h:"Perşembe",d:"2026-12-31",g:"31 Aralık",it:[
+  {id:"g1",c:"vy",t:"08.30",x:"Kodları kâğıda bir kez elle yaz"},
+  {ex:1,t:"11.10",x:"Veri Yapıları"}]}];
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const dot=c=>{const s=el("span","dot");s.style.setProperty("--cc","var(--c-"+c+")");return s};
+const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"});
+const num=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5};
+const LS="final-plani-v1";
+let done={},ts=0,doc=null,timer=null,write=Promise.resolve();
+try{const r=JSON.parse(localStorage.getItem(LS)||"null");if(r&&r.done){done=r.done;ts=r.ts||0}}catch(e){}
+const rows={};
+const next=EXAMS.find(x=>x.d>=today);
+for(const x of EXAMS){
+ const k=num(x.d)-num(today),c=el("div","chip"+(x===next?" next":"")),n=el("div","name");
+ n.append(dot(x.c),C[x.c][0]);
+ c.append(n,el("div","when",x.g),el("div","when",x.t),el("div","when",x.s),el("div","left",k>1?k+" gün kaldı":k===1?"Yarın":k===0?"Bugün":"Geçti"));
+ $("exams").append(c);
+}
+for(const g of DAYS){
+ const s=el("section"),h=el("div","head");
+ h.append(el("h2",null,g.h));
+ if(g.g)h.append(el("span","date",g.g));
+ if(g.d===today)h.append(el("span","today","Bugün"));
+ s.append(h);if(g.n)s.append(el("p","note",g.n));
+ const l=el("div","rows");
+ for(const i of g.it){
+  const r=el(i.ex?"div":"button","row"+(i.ex?" exam":i.t?"":" free")),tx=el("span","txt");
+  if(i.ex){tx.append(el("span","pill","Sınav"),i.x);r.append(el("span","time",i.t),tx)}
+  else{
+   r.type="button";r.id="t-"+i.id;r.setAttribute("role","checkbox");
+   const t=el("span","tag");t.append(dot(i.c),C[i.c][1]);tx.append(t,i.x);
+   r.append(el("span","box"));if(i.t)r.append(el("span","time",i.t));r.append(tx);
+   r.addEventListener("click",()=>{if(done[i.id])delete done[i.id];else done[i.id]=true;show();save()});
+   rows[i.id]=r;
+  }
+  l.append(r);
+ }
+ s.append(l);$("days").append(s);
+}
+function show(){
+ const ids=Object.keys(rows);let n=0;
+ for(const i of ids){const on=!!done[i];rows[i].classList.toggle("done",on);rows[i].setAttribute("aria-checked",on);if(on)n++}
+ $("count").textContent=n+" / "+ids.length;$("fill").style.width=n*100/ids.length+"%";
+}
+function say(m){$("note").textContent=m;$("note").hidden=!m}
+function save(){
+ ts=Date.now();try{localStorage.setItem(LS,JSON.stringify({done,ts}))}catch(e){}
+ if(!doc)return;clearTimeout(timer);
+ timer=setTimeout(()=>{timer=null;const p={done:{...done},ts};
+  write=write.then(()=>doc.set(p)).then(()=>say("")).catch(()=>say("Buluta kaydedilemedi, işaretlerin bu cihazda duruyor."))},400);
+}
+show();
+(async()=>{try{
+ const db=window.claude?await window.claude.use("db"):null;if(!db)return;
+ doc=db.doc("plan/state");
+ doc.onSnapshot(s=>{
+  if(s.metadata&&(s.metadata.hasPendingWrites||s.metadata.fromCache))return;
+  if(timer)return;
+  const d=s.exists?s.data():null;
+  if(d&&d.done&&(d.ts||0)>ts){done={...d.done};ts=d.ts;try{localStorage.setItem(LS,JSON.stringify({done,ts}))}catch(e){}show()}
+  else if(ts>((d&&d.ts)||0))save();
+ },()=>{});
+}catch(e){}})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lojik final görselleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#111827,#e8ecf4);--mute:light-dark(#4b5563,#a3adc2);--line:light-dark(#dde2ea,#1f2b4a);--panel:light-dark(#f1f4f9,#0f1a3a);--wire:light-dark(#374151,#b7c0d4);--band:#0b1f4b;--cur:#ff6a00;--mag:#e0115f;--magt:light-dark(#b00d4b,#ff6b9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,sans-serif}
+.in{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--band);color:#fff;padding:26px 0 20px}
+h1{font:800 30px/1.15 'Red Hat Display',sans-serif;margin:0 0 6px}
+header p{margin:0;color:#c9d3ea}
+section{border-bottom:1px solid var(--line);padding:22px 0}
+h2{font:800 24px/1.2 'Red Hat Display',sans-serif;margin:0 0 8px}
+h3{font:600 18px/1.3 'Red Hat Display',sans-serif;margin:18px 0 6px}
+.lead{color:var(--mute);margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:600 16px 'Red Hat Text',sans-serif;min-height:46px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+#saat{background:var(--mag);border-color:var(--mag);color:#fff}
+#saat:disabled{opacity:.45;cursor:default}
+svg{display:block;width:100%;height:auto;margin:8px 0}
+svg text{font:600 22px 'Red Hat Text',sans-serif;fill:var(--ink)}
+svg .s{font-weight:400;font-size:19px;fill:var(--mute)}
+.durum{background:var(--panel);border-inline-start:4px solid var(--mag);border-radius:10px;padding:10px 14px;margin:10px 0;min-height:48px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:center}
+th{color:var(--mute);font-weight:600}
+td button{min-height:44px;min-width:64px;padding:4px 10px}
+td b{color:var(--magt);font-size:18px}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0 0}nav a{color:#fff;font-weight:600;min-height:32px}
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 14px}
+summary{font-weight:600;padding:12px 0;cursor:pointer}summary:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+details>:last-child{margin-bottom:12px}
+.f{border:2px solid var(--mag);border-radius:12px;padding:10px 14px;margin:12px 0}
+.f b{color:var(--magt)}
+ol,ul{padding-inline-start:22px}li{margin:6px 0}
+.km td.b{background:var(--panel);font-weight:600;color:var(--magt)}
+.sar{overflow-x:auto}
+#diy text{paint-order:stroke;stroke:var(--bg);stroke-width:6px;text-anchor:middle}
+#diy .n text{stroke:none}
+#cikis{font:600 18px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Lojik final görselleri</h1><p>Hocanın slaytı ve 2020 finaline göre. Çözümler kapalı duruyor, sabah önce kendin dene.</p><nav aria-label="Bölümler"><a href="#ff">Flip-flop</a><a href="#uy">Uyarma</a><a href="#makine">Durum makinesi</a><a href="#devre">Devreye geçiş</a><a href="#ters">Ters soru</a><a href="#sayici">Sayıcı</a><a href="#mux">MUX</a></nav></div></header>
+
+<section id="ff"><div class="in">
+<h2>Flip-flop: 1 bitlik hafıza</h2>
+<p class="lead">Girişi istediğin kadar değiştir, Q kıpırdamaz. Q sadece saat kenarına bastığın anda girişe bakar.</p>
+<div class="btns" id="tur"></div>
+<div class="btns" id="gir"></div>
+<div class="btns"><button id="saat" type="button">Saat kenarı ↑</button><button id="sil" type="button">Sıfırla</button></div>
+<div class="durum" id="msg" aria-live="polite"></div>
+<svg id="dalga" viewBox="0 0 680 300" role="img" aria-label="Saat, giriş ve Q dalga şekilleri"></svg>
+<h3 id="tb"></h3>
+<table id="islem"></table>
+</div></section>
+
+<section id="uy"><div class="in">
+<h2>Uyarma tablosu</h2>
+<p class="lead">Soru tersine döner: Q'nun şu anki ve istenen değeri belli, girişe ne vermeliyim? Önce kendin bul, sonra dokunup kontrol et. X, "0 da olur 1 de olur" demek. Yukarıdan flip-flop türünü değiştirebilirsin.</p>
+<h3 id="ub"></h3>
+<table id="uyarma"></table>
+</div></section>
+
+<section id="makine"><div class="in">
+<h2>Durum makinesi: devre neyi hatırlıyor?</h2>
+<p class="lead">Her yuvarlak bir durum, yani "şu ana kadar ne gördüm" bilgisi. Her bit geldiğinde bir ok boyunca yürürsün. Bitlere bas, nerede olduğunu izle.</p>
+<div class="btns" id="mak"></div>
+<div class="btns"><button type="button" id="b0">0 gir</button><button type="button" id="b1">1 gir</button><button type="button" id="bs">Başa dön</button></div>
+<svg id="diy" viewBox="0 0 680 370" role="img" aria-label="Durum diyagramı"></svg>
+<div class="durum" id="cikis" aria-live="polite"></div>
+<div class="sar"><table>
+<tr><th></th><th>Mealy</th><th>Moore</th></tr>
+<tr><td>Çıkış neye bağlı</td><td>Durum ve giriş</td><td>Sadece durum</td></tr>
+<tr><td>Çıkış nereye yazılır</td><td>Okun üstüne: x / z</td><td>Yuvarlağın içine: durum / z</td></tr>
+<tr><td>Durum sayısı</td><td>Daha az</td><td>Genelde 1 fazla ("buldum" durumu)</td></tr>
+</table></div>
+<h3>Dizi algılayıcı çizme tarifi (30 puanlık soru)</h3>
+<ol>
+<li>Başlangıç durumunu koy. Sonra aranan dizilerin <b>baş parçalarını</b> birer durum yap. 1101 için: 1, 11, 110.</li>
+<li>Her durumdan <b>iki ok</b> çıkar: biri 0, biri 1. Eksik ok bırakma.</li>
+<li>Yeni bit gelince eldeki bitlerin sonuna ekle. Dizi tamamlandıysa çıkış 1.</li>
+<li>Hedef: eldeki bitlerin <b>sonuyla eşleşen en uzun</b> durum. Yanlış bit gelince hemen başa dönme, tuzak burada.</li>
+</ol>
+<p>Örnek: 1101 ararken 11 durumundasın, 1 geldi. Elde 111 var, sonu yine 11. Yani 11'de kalırsın.</p>
+<details><summary>2020 finali 1. soru: 011, 100, 110 dizilerini tanı</summary>
+<p>Durumlar: başlangıç, 0, 1, 01, 10, 11. Yukarıda "Çıkmış soru" düğmesiyle diyagramını görebilirsin.</p>
+<div class="sar"><table>
+<tr><th>Durum</th><th>x = 0</th><th>x = 1</th></tr>
+<tr><td>Baş</td><td>0 / 0</td><td>1 / 0</td></tr>
+<tr><td>0</td><td>0 / 0</td><td>01 / 0</td></tr>
+<tr><td>1</td><td>10 / 0</td><td>11 / 0</td></tr>
+<tr><td>01</td><td>10 / 0</td><td>11 / <b>1</b> (011)</td></tr>
+<tr><td>10</td><td>0 / <b>1</b> (100)</td><td>01 / 0</td></tr>
+<tr><td>11</td><td>10 / <b>1</b> (110)</td><td>11 / 0</td></tr>
+</table></div></details>
+</div></section>
+
+<section id="devre"><div class="in">
+<h2>Diyagramdan devreye</h2>
+<p class="lead">Hocanın slaytındaki örnek: art arda iki 1'i bulan Moore makinesi. S₀ = 00, S₁ = 01, S₂ = 11. Kullanılmayan 10 kodu 00'a döner.</p>
+<h3>1. Durum tablosu</h3>
+<p>Her ok bir satır olur. A⁺B⁺ okun gittiği yerdir. JK sütunlarını uyarma tablosundan doldurursun: A'nın nereden nereye gittiğine bak, sonra B için aynısını yap.</p>
+<div class="sar"><table>
+<tr><th>AB</th><th>x</th><th>A⁺B⁺</th><th>J_A K_A</th><th>J_B K_B</th><th>z</th></tr>
+<tr><td>00</td><td>0</td><td>00</td><td>0 X</td><td>0 X</td><td>0</td></tr>
+<tr><td>00</td><td>1</td><td>01</td><td>0 X</td><td>1 X</td><td>0</td></tr>
+<tr><td>01</td><td>0</td><td>00</td><td>0 X</td><td>X 1</td><td>0</td></tr>
+<tr><td>01</td><td>1</td><td>11</td><td>1 X</td><td>X 0</td><td>0</td></tr>
+<tr><td>11</td><td>0</td><td>00</td><td>X 1</td><td>X 1</td><td>1</td></tr>
+<tr><td>11</td><td>1</td><td>11</td><td>X 0</td><td>X 0</td><td>1</td></tr>
+<tr><td>10</td><td>0</td><td>00</td><td>X 1</td><td>0 X</td><td>0</td></tr>
+<tr><td>10</td><td>1</td><td>00</td><td>X 1</td><td>0 X</td><td>0</td></tr>
+</table></div>
+<h3>2. Karnaugh</h3>
+<p>Her J ve her K için ayrı harita. Satır sırası <b>00, 01, 11, 10</b>. X'leri işine yararsa 1 say. J_A örneği:</p>
+<table class="km"><tr><th>AB \ x</th><th>0</th><th>1</th></tr><tr><td>00</td><td>0</td><td>0</td></tr><tr><td>01</td><td>0</td><td class="b">1</td></tr><tr><td>11</td><td>X</td><td class="b">X</td></tr><tr><td>10</td><td>X</td><td>X</td></tr></table>
+<p>Renkli ikilide A değişiyor, B = 1 ve x = 1 sabit. O yüzden J_A = Bx.</p>
+<div class="f"><b>JK ile:</b> J_A = Bx, K_A = B′ + x′, J_B = A′x, K_B = x′<br><b>D ile:</b> D_A = Bx, D_B = (A′ + B)x<br><b>Çıkış:</b> z = AB</div>
+<p>D flip-flop'ta uyarma sütununa gerek yok, çünkü D = Q⁺.</p>
+<h3>3. Çizim</h3>
+<p>Her bit için bir flip-flop koy, hepsinin CLK'sini aynı hatta bağla. Sonra her denklemi kapılarla çizip ilgili J ya da K ucuna götür. A, A′, B, B′ flip-flop'ların Q ve Q′ uçlarından gelir.</p>
+</div></section>
+
+<section id="ters"><div class="in">
+<h2>Ters soru: devre verilmiş, diyagram isteniyor</h2>
+<ol>
+<li>Çizimden her flip-flop'un giriş denklemini yaz.</li>
+<li>Bütün Q ve x kombinasyonları için girişleri hesapla.</li>
+<li>Q⁺'yı bul, tablodan diyagramı çiz.</li>
+</ol>
+<div class="f"><b>D:</b> Q⁺ = D<br><b>T:</b> Q⁺ = Q ⊕ T<br><b>JK:</b> Q⁺ = JQ′ + K′Q</div>
+<details><summary>Örnek: T_A = Bx, T_B = x. Bu devre ne yapar?</summary>
+<div class="sar"><table>
+<tr><th>AB</th><th>x = 0 iken A⁺B⁺</th><th>x = 1 iken T_A T_B</th><th>x = 1 iken A⁺B⁺</th></tr>
+<tr><td>00</td><td>00</td><td>0 1</td><td>01</td></tr>
+<tr><td>01</td><td>01</td><td>1 1</td><td>10</td></tr>
+<tr><td>10</td><td>10</td><td>0 1</td><td>11</td></tr>
+<tr><td>11</td><td>11</td><td>1 1</td><td>00</td></tr>
+</table></div>
+<p>x = 1 iken 0, 1, 2, 3, 0 diye sayar, x = 0 iken durur.</p></details>
+</div></section>
+
+<section id="sayici"><div class="in">
+<h2>Sayıcı</h2>
+<p class="lead">Girişi olmayan durum makinesi. Her durumdan tek ok çıkar, durumun kodu sayının kendisidir. Tarif aynı: diyagram, tablo, Karnaugh, denklem.</p>
+<details><summary>2020 finali 5. soru: 1-3-6-2-0-1 sayan sayıcı, T flip-flop</summary>
+<p>T = 1, "bu bit değişecek" demek. ABC ile A⁺B⁺C⁺ farklıysa 1, aynıysa 0 yaz. 4, 5 ve 7 dizide yok, X.</p>
+<div class="sar"><table>
+<tr><th>ABC</th><th>A⁺B⁺C⁺</th><th>T_A T_B T_C</th></tr>
+<tr><td>000</td><td>001</td><td>0 0 1</td></tr>
+<tr><td>001</td><td>011</td><td>0 1 0</td></tr>
+<tr><td>010</td><td>000</td><td>0 1 0</td></tr>
+<tr><td>011</td><td>110</td><td>1 0 1</td></tr>
+<tr><td>110</td><td>010</td><td>1 0 0</td></tr>
+<tr><td>100, 101, 111</td><td>X</td><td>X X X</td></tr>
+</table></div>
+<div class="f">T_A = A + BC<br>T_B = B′C + A′BC′<br>T_C = BC + B′C′</div></details>
+<details><summary>Hocanın slaytı: mod-6 sayıcı (0'dan 5'e)</summary>
+<p>5'ten sonra 0 gelir. Hoca 6 ve 7'yi X yapmıyor, <b>000'a döndürüyor</b>. Soruda ne denmişse ona uy.</p>
+<div class="f"><b>D ile:</b><br>D₂ = A′BC + AB′C′<br>D₁ = A′(B ⊕ C)<br>D₀ = C′(A′ + B′)</div>
+<div class="f"><b>JK ile:</b><br>J₂ = BC, K₂ = B + C<br>J₁ = A′C, K₁ = A + C<br>J₀ = A′ + B′, K₀ = 1</div></details>
+<details><summary>Hocanın slaytı: yukarı/aşağı sayıcı (U = 1 yukarı, U = 0 aşağı)</summary>
+<p>Her bit için tek soru: bu kenarda değişecek mi? E = 1 ise değişir.</p>
+<ul><li>C her kenarda değişir.</li><li>B, yukarı sayarken C = 1 ise, aşağı sayarken C = 0 ise değişir.</li><li>A, yukarı sayarken BC = 11 ise, aşağı sayarken BC = 00 ise değişir.</li></ul>
+<div class="f">E₀ = 1<br>E₁ = UC + U′C′<br>E₂ = UBC + U′B′C′<br><b>JK ile:</b> J = K = E<br><b>D ile:</b> D = Q ⊕ E</div></details>
+<p>Dizide aynı sayı iki kez geçiyorsa (4-2-1-0-1-2-4), o sayının sonrası iki farklı şey demektir. İkisini ayrı durum yap.</p>
+<p><b>Senkron:</b> bütün CLK'ler aynı hatta. <b>Asenkron:</b> her flip-flop saatini bir öncekinin çıkışından alır.</p>
+</div></section>
+
+<section id="mux"><div class="in">
+<h2>Sadece MUX ile devre</h2>
+<p class="lead">MUX bir kanal seçicidir: seçme uçları hangi girişin çıkışa geçeceğini söyler. Çıkmış soruda kural şu: harfler sadece seçme ucuna, girişlere sadece 0 ya da 1. Yani doğruluk tablosunu aynen girişlere yazarsın.</p>
+<h3>2020 finali 8. soru: 2 bitlik A × B, 4x1 MUX</h3>
+<p>Sonuç en fazla 9, yani 4 bit: P₃P₂P₁P₀. Her çıkış biti için bu devreden bir tane çizersin.</p>
+<div class="btns" id="pb"></div>
+<div class="btns"><button type="button" id="ma"></button><button type="button" id="mb"></button></div>
+<svg id="mx" viewBox="0 0 680 560" role="img" aria-label="4x1 MUX ağacı"></svg>
+<div class="durum" id="mxs" aria-live="polite"></div>
+<p>Soldaki dört MUX B'ye bakar, sağdaki A'ya. Soldan k'ıncı MUX, A = k satırıdır.</p>
+<details><summary>2x1 MUX ile: F(A, B, C) = AB + C</summary>
+<p>Tablo sırayla (000'dan 111'e): 0 1 0 1 0 1 1 1.</p>
+<ul><li>1. kat: 4 MUX, seçme C. Girişleri sırayla (0,1) (0,1) (0,1) (1,1).</li><li>2. kat: 2 MUX, seçme B.</li><li>3. kat: 1 MUX, seçme A. Çıkışı F.</li></ul>
+<p>NOT kapısı da tek MUX ile olur: I₀ = 1, I₁ = 0, seçme A. Çıkış A′.</p></details>
+</div></section>
+
+<section id="ekstra"><div class="in">
+<h2>Eski finallerde geçen iki küçük konu</h2>
+<p class="lead">Bunların ders notunu bulamadım, kısa bilgi olarak dursun.</p>
+<ul>
+<li><b>Shift register:</b> D flip-flop'lar zincir halinde. Her kenarda bitler bir yana kayar: D_A = giriş, D_B = A, D_C = B. Tabloda her satır, üsttekinin bir kaymış halidir.</li>
+<li><b>PAL:</b> VE dizisi programlanır, VEYA dizisi sabittir. PLA'da ikisi de programlanır.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const F = {
+ D: {g:["D"], n:(q,a)=>a[0], i:[["0","0 yaz"],["1","1 yaz"]], u:["0","1","0","1"]},
+ T: {g:["T"], n:(q,a)=>a[0]?1-q:q, i:[["0","Koru"],["1","Tümle (tersine çevir)"]], u:["0","1","1","0"]},
+ JK:{g:["J","K"], n:(q,a)=>a[0]&&a[1]?1-q:a[0]?1:a[1]?0:q, i:[["0 0","Koru"],["0 1","Sıfırla"],["1 0","1 yap"],["1 1","Tümle (tersine çevir)"]], u:["0 X","1 X","X 1","X 0"]},
+ SR:{g:["S","R"], n:(q,a)=>a[0]&&a[1]?null:a[0]?1:a[1]?0:q, i:[["0 0","Koru"],["0 1","Sıfırla"],["1 0","1 yap"],["1 1","Yasak"]], u:["0 X","1 0","0 1","X 0"]}
+};
+let tur = "D", a = [0], q = 0, gec = [];
+const MAX = 7;
+
+function islemAdi(){ return F[tur].i.find(r => r[0] === a.join(" "))[1]; }
+function el(t, txt, p){ const e = document.createElement(t); if (txt !== undefined) e.textContent = txt; if (p) p.append(e); return e; }
+
+function sec(t){
+  tur = t; a = F[t].g.map(() => 0); q = 0; gec = [];
+  [...$("tur").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+  $("gir").textContent = "";
+  F[t].g.forEach((ad, k) => {
+    const b = el("button", "", $("gir")); b.type = "button";
+    b.addEventListener("click", () => { a[k] = 1 - a[k]; ciz("Giriş değişti ama Q hâlâ " + q + ". Saat kenarı bekleniyor."); });
+  });
+  $("tb").textContent = t + " flip-flop ne yapar?";
+  const it = $("islem"); it.textContent = "";
+  let r = el("tr", undefined, it); el("th", F[t].g.join(" "), r); el("th", "Saat kenarında", r);
+  F[t].i.forEach(x => { r = el("tr", undefined, it); el("td", x[0], r); el("td", x[1], r); });
+  $("ub").textContent = t + " için";
+  const ut = $("uyarma"); ut.textContent = "";
+  r = el("tr", undefined, ut); ["Q", "Q⁺", F[t].g.join(" ")].forEach(x => el("th", x, r));
+  ["00","01","10","11"].forEach((c, k) => {
+    r = el("tr", undefined, ut); el("td", c[0], r); el("td", c[1], r);
+    const h = el("td", undefined, r), b = el("button", "?", h); b.type = "button";
+    b.setAttribute("aria-label", "Q " + c[0] + " iken Q artı " + c[1] + " için cevabı göster");
+    b.addEventListener("click", () => { h.textContent = ""; el("b", F[t].u[k], h); });
+  });
+  ciz("Q = 0 ile başlıyoruz. Girişi ayarla, sonra saat kenarına bas.");
+}
+
+function ciz(m){
+  [...$("gir").children].forEach((b, k) => { b.textContent = F[tur].g[k] + " = " + a[k]; b.setAttribute("aria-pressed", a[k] === 1); });
+  const yasak = F[tur].n(q, a) === null;
+  $("saat").disabled = yasak;
+  $("msg").textContent = yasak ? "S = R = 1 yasak: aynı anda hem 1 yap hem sıfırla diyorsun." : m;
+  const ad = ["CLK", ...F[tur].g, "Q"], sat = 300 / ad.length, x0 = 80, w = 82;
+  let s = "";
+  const n = gec.length, bek = n < MAX;
+  for (let i = 0; i < n; i++) s += `<line x1="${x0+i*w+w/2}" x2="${x0+i*w+w/2}" y1="6" y2="294" stroke="var(--mag)" stroke-width="1.5" stroke-dasharray="4 5"/>`;
+  ad.forEach((name, k) => {
+    const alt = (k + 1) * sat - 16, ust = alt - Math.min(44, sat - 28), Y = v => v ? ust : alt;
+    const p = [];
+    gec.forEach((h, i) => {
+      const x = x0 + i * w;
+      const v1 = k === 0 ? 0 : name === "Q" ? h.o : h.a[k-1], v2 = k === 0 ? 1 : name === "Q" ? h.y : h.a[k-1];
+      p.push([x, Y(v1)], [x + w/2, Y(v1)], [x + w/2, Y(v2)], [x + w, Y(v2)]);
+    });
+    if (bek){ const x = x0 + n * w, v = k === 0 ? 0 : name === "Q" ? q : a[k-1]; p.push([x, Y(v)], [x + w/2, Y(v)]); }
+    s += `<text x="8" y="${alt - 8}">${name}</text><polyline fill="none" stroke="${name === "Q" ? "var(--cur)" : "var(--wire)"}" stroke-width="${name === "Q" ? 5 : 3}" points="${p.map(c => c.join(",")).join(" ")}"/>`;
+  });
+  $("dalga").innerHTML = s;
+}
+
+Object.keys(F).forEach(t => { const b = el("button", t, $("tur")); b.type = "button"; b.dataset.t = t; b.addEventListener("click", () => sec(t)); });
+$("saat").addEventListener("click", () => {
+  const y = F[tur].n(q, a); if (y === null) return;
+  if (gec.length === MAX) gec.shift();
+  const o = q; gec.push({a:[...a], o, y}); q = y;
+  ciz("Kenar geldi, işlem: " + islemAdi() + ". Q " + (o === y ? o + " olarak kaldı." : o + " iken " + y + " oldu."));
+});
+$("sil").addEventListener("click", () => sec(tur));
+sec("D");
+}
+</script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const btn = (p, t, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.addEventListener("click", f); p.append(b); return b; };
+const M = {
+ "11 Mealy": {t:"11", n:[["S₀",200,170],["S₁",480,170]], e:[[0,0,0,0],[0,1,1,0,-70],[1,1,1,1],[1,0,0,0,-70]]},
+ "11 Moore": {t:"11", moore:[0,0,1], n:[["S₀",110,170],["S₁",340,170],["S₂",570,170]], e:[[0,0,0],[0,1,1,0,0],[1,1,2,0,0],[1,0,0,0,-90],[2,1,2],[2,0,0,0,-240]]},
+ "1101 Mealy": {t:"1101", n:[["Baş",60,170],["1",245,170],["11",430,170],["110",615,170]], e:[[0,0,0,0],[0,1,1,0,0],[1,0,0,0,-70,.3],[1,1,2,0,0],[2,1,2,0],[2,0,3,0,0],[3,0,0,0,-270],[3,1,1,1,250]]},
+ "1101 Moore": {t:"1101", moore:[0,0,0,0,1], n:[["Baş",50,170],["1",195,170],["11",340,170],["110",485,170],["1101",630,170]], e:[[0,0,0],[0,1,1,0,0],[1,0,0,0,-60,.3],[1,1,2,0,0],[2,1,2],[2,0,3,0,0],[3,0,0,0,-200],[3,1,4,0,0],[4,0,0,0,-330],[4,1,2,0,200]]},
+ "Çıkmış soru": {t:"011, 100, 110", n:[["Baş",50,200],["0",210,100],["1",210,310],["01",400,100],["10",400,310],["11",600,200]], e:[[0,0,1,0,0],[0,1,2,0,0],[1,0,1,0],[1,1,3,0,0],[2,0,4,0,40],[2,1,5,0,0,.27],[3,0,4,0,-50],[3,1,5,1,0],[4,0,1,1,0],[4,1,3,0,-50],[5,0,4,1,-50],[5,1,5,0]]}
+};
+const R = 32;
+let ad = "11 Mealy", q = 0, son = -1, xs = "", zs = "";
+function ciz(){
+  const m = M[ad]; let s = '<defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>', lab = "";
+  m.e.forEach(([i, b, j, z, k, t = .5], n) => {
+    const [, x1, y1] = m.n[i], [, x2, y2] = m.n[j], on = n === son;
+    let d, lx, ly;
+    if (i === j){ d = `M${x1-15} ${y1-29}C${x1-48} ${y1-88} ${x1+48} ${y1-88} ${x1+15} ${y1-29}`; lx = x1; ly = y1 - 80; }
+    else {
+      const L = Math.hypot(x2-x1, y2-y1), nx = -(y2-y1)/L, ny = (x2-x1)/L, cx = (x1+x2)/2 + nx*k, cy = (y1+y2)/2 + ny*k;
+      const u = (x, y) => { const h = Math.hypot(cx-x, cy-y); return [x + (cx-x)/h*(R+2), y + (cy-y)/h*(R+2)]; };
+      const [ax, ay] = u(x1, y1), [bx, by] = u(x2, y2);
+      d = `M${ax} ${ay}Q${cx} ${cy} ${bx} ${by}`;
+      const p0 = (1-t)*(1-t), p1 = 2*t*(1-t), p2 = t*t; lx = p0*ax + p1*cx + p2*bx; ly = p0*ay + p1*cy + p2*by;
+      ly += Math.abs(y2-y1) < 5 ? (k*ny > 0 ? 24 : -9) : 7;
+    }
+    const c = on ? "var(--cur)" : "var(--wire)";
+    s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${on ? 4 : 2}" marker-end="url(#ok)"/>`;
+    lab += `<text x="${lx}" y="${ly}">${b}${m.moore ? "" : " / " + z}</text>`;
+  });
+  m.n.forEach(([t, x, y], i) => {
+    const on = i === q, f = on ? ' style="fill:#fff"' : "";
+    s += `<g class="n"><circle cx="${x}" cy="${y}" r="${R}" fill="${on ? "var(--mag)" : "var(--panel)"}" stroke="var(--wire)" stroke-width="2"/><text x="${x}" y="${y + (m.moore ? 0 : 8)}"${f}>${t}</text>${m.moore ? `<text x="${x}" y="${y+21}"${f}>/ ${m.moore[i]}</text>` : ""}</g>`;
+  });
+  $("diy").innerHTML = s + lab;
+  $("cikis").textContent = "";
+  $("cikis").append("x = " + (xs || "…"), document.createElement("br"), "z = " + (zs || "…"));
+  [...$("mak").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === ad));
+}
+function bas(){ q = 0; son = -1; xs = zs = ""; ciz(); }
+function gir(b){
+  const m = M[ad]; son = m.e.findIndex(e => e[0] === q && e[1] === b);
+  const e = m.e[son]; q = e[2]; xs += b; zs += m.moore ? m.moore[q] : e[3];
+  if (xs.length > 60){ xs = xs.slice(1); zs = zs.slice(1); }
+  ciz();
+}
+Object.keys(M).forEach(k => btn($("mak"), k, () => { ad = k; bas(); }));
+$("b0").addEventListener("click", () => gir(0)); $("b1").addEventListener("click", () => gir(1)); $("bs").addEventListener("click", bas);
+bas();
+
+let p = 1, A = 2, B = 3;
+const iki = v => v.toString(2).padStart(2, "0");
+function mux(){
+  const w = (on, d) => `<path d="${d}" fill="none" stroke="${on ? "var(--cur)" : "var(--wire)"}" stroke-width="${on ? 5 : 2}"/>`;
+  const kutu = (x, y, h) => `<path d="M${x} ${y}L${x+70} ${y+16}V${y+h-16}L${x} ${y+h}Z" fill="var(--panel)" stroke="var(--wire)" stroke-width="2"/>`;
+  const yol = ["M240 70H350V200H440","M240 200H300V245H440","M240 330H300V290H440","M240 460H350V335H440"];
+  let s = "";
+  [0,1,2,3].forEach(a => { if (a !== A) s += w(false, yol[a]); }); s += w(true, yol[A]) + w(true, "M510 268H590");
+  for (let a = 0; a < 4; a++){
+    const y = 14 + a * 130; s += kutu(170, y, 112);
+    for (let b = 0; b < 4; b++){
+      const yy = y + 20 + b * 24, on = a === A && b === B;
+      s += w(on, `M130 ${yy}H170`) + `<text x="112" y="${yy+7}"${on ? ' style="fill:var(--magt)"' : ""}>${(a*b) >> p & 1}</text><text class="s" x="178" y="${yy+6}">${iki(b)}</text>`;
+    }
+    s += `<text class="s" x="8" y="${y+62}">A = ${iki(a)}</text><text class="s" x="244" y="${y+100}">B₁B₀</text>`;
+  }
+  s += kutu(440, 170, 196);
+  [200,245,290,335].forEach((y, a) => s += `<text class="s" x="448" y="${y+6}">${iki(a)}</text>`);
+  s += `<text class="s" x="516" y="352">A₁A₀</text><text x="600" y="276">P${"₀₁₂₃"[p]} = ${(A*B) >> p & 1}</text>`;
+  $("mx").innerHTML = s;
+  $("ma").textContent = "A = " + iki(A) + " (" + A + ")"; $("mb").textContent = "B = " + iki(B) + " (" + B + ")";
+  $("mxs").textContent = A + " × " + B + " = " + A*B + " = " + (A*B).toString(2).padStart(4, "0") + ". Çizdiğimiz bit P" + "₀₁₂₃"[p] + " = " + ((A*B) >> p & 1) + ".";
+  [...$("pb").children].forEach((b, i) => b.setAttribute("aria-pressed", 3 - i === p));
+}
+[3,2,1,0].forEach(k => btn($("pb"), "P" + "₀₁₂₃"[k], () => { p = k; mux(); }));
+$("ma").addEventListener("click", () => { A = (A + 1) % 4; mux(); }); $("mb").addEventListener("click", () => { B = (B + 1) % 4; mux(); });
+mux();
+}
+</script>
+</body>
+</html>

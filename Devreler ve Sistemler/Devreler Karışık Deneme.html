@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devreler karışık deneme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#111827,#e8ecf4);--mute:light-dark(#4b5563,#a3adc2);--line:light-dark(#dde2ea,#1f2b4a);--panel:light-dark(#f1f4f9,#0f1a3a);--band:#0b1f4b;--mag:#e0115f;--magt:light-dark(#b00d4b,#ff6b9e);
+--okt:light-dark(#0f6b35,#6fdc9a);--okb:light-dark(#e2f4e9,#12301f);--bdt:light-dark(#a3241c,#ff9389);--bdb:light-dark(#fbe5e3,#3a1612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,sans-serif}
+header{background:var(--band);color:#fff;padding:28px 18px 22px}
+header .in,main{max-width:720px;margin:0 auto}
+h1{font:800 30px/1.15 'Red Hat Display',sans-serif;margin:0 0 8px}
+header p{margin:0;color:#c9d3ea}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.bar b{font:800 20px 'Red Hat Display',sans-serif;font-variant-numeric:tabular-nums}
+.bar small{color:var(--mute);display:block;font-size:13px}
+main{padding:8px 18px 40px}
+.q{border-bottom:1px solid var(--line);padding:22px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--magt);border:1px solid var(--mag);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.q h2{font:600 18px/1.45 'Red Hat Text',sans-serif;margin:0 0 12px}
+.q h2 span{color:var(--mute);font-weight:400}
+.ops{display:grid;gap:8px}
+button{font:600 16px 'Red Hat Text',sans-serif;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:start;width:100%}
+button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+button:disabled{cursor:default}
+button.dogru{background:var(--okb);color:var(--okt);border-color:var(--okt)}
+button.yanlis{background:var(--bdb);color:var(--bdt);border-color:var(--bdt)}
+button.soluk{opacity:.55}
+.ac{margin-top:10px;padding:12px 14px;border-radius:10px;border-inline-start:4px solid var(--mag);background:var(--panel)}
+.ac[hidden]{display:none}
+.ac strong{display:block;margin-bottom:2px}
+#sonuc{margin-top:26px;padding:18px;border:2px solid var(--mag);border-radius:12px}
+#sonuc[hidden]{display:none}
+#sonuc h2{font:800 24px 'Red Hat Display',sans-serif;margin:0 0 6px}
+#yeniden{width:auto;margin-top:12px;background:var(--band);color:#fff;border-color:var(--band)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Devreler karışık deneme</h1>
+<p>18 soru, her konudan karışık. Bir şıkka dokun, hemen doğru mu yanlış mı görürsün, altında çözümü çıkar. Hedef süre 40 dakika, hesap makinesi serbest.</p>
+</div></header>
+<div class="bar"><div class="in">
+<div><small>Doğru</small><b id="dogru">0</b></div>
+<div><small>Cevaplanan</small><b id="cev">0 / 18</b></div>
+<div><small>Süre</small><b id="sure">00:00</b></div>
+</div></div>
+<main>
+<div id="liste"></div>
+<section id="sonuc" hidden aria-live="polite">
+<h2 id="sb"></h2>
+<p id="sm"></p>
+<button id="yeniden" type="button">Baştan çöz</button>
+</section>
+</main>
+<script>
+{
+const S = [
+ {t:"Zener", q:"V_i = 24 V, R = 1 kΩ, V_Z = 12 V, R_L = 2 kΩ. I_Z ve P_Z kaç?", o:["6 mA, 72 mW","12 mA, 144 mW","0, 0","6 mA, 96 mW"], c:0,
+  a:"Önce kontrol: zener yokken V = 24·2/3 = 16 V ≥ 12 V, zener açık, V_L = 12 V. I_R = (24 − 12)/1 kΩ = 12 mA, I_L = 12/2 kΩ = 6 mA, I_Z = 12 − 6 = 6 mA. P_Z = 12 V·6 mA = 72 mW. 144 mW, I_L'yi çıkarmayı unutunca; 96 mW, 16 V ile çarpınca çıkar."},
+ {t:"Op-amp", q:"Evirmeyen yükselteç: R₁ = 10 kΩ (− girişten toprağa), R_f = 30 kΩ, v_in = 0,5 V. v_out kaç?", o:["−1,5 V","1,5 V","2 V","0,5 V"], c:2,
+  a:"Evirmeyen kazanç 1 + R_f/R₁ = 1 + 3 = 4, v_out = 4·0,5 = 2 V. −1,5 V eviren formülüyle, 1,5 V de '1 +' unutulunca çıkar."},
+ {t:"RC", q:"v_C(0⁺) = 2 V, v_C(∞) = 10 V, R_TH = 5 kΩ, C = 20 µF. v_C(t) nedir?", o:["10 + 8e^(−10t) V","10 − 8e^(−10t) V","10 − 8e^(−0,1t) V","2 + 8e^(−10t) V"], c:1,
+  a:"τ = R_TH·C = 5000·20·10⁻⁶ = 0,1 s, üs −t/τ = −10t. v = v(∞) + [v(0⁺) − v(∞)]e^(−t/τ) = 10 + (2 − 10)e^(−10t) = 10 − 8e^(−10t). Kontrol: t = 0'da 2 V, sonsuzda 10 V."},
+ {t:"BJT", q:"Bir npn'de I_E = 4,05 mA, I_B = 50 µA. β ve α kaç?", o:["β = 81, α = 0,988","β = 80, α = 1,0125","β = 80, α = 0,988","β = 0,988, α = 80"], c:2,
+  a:"I_C = I_E − I_B = 4,05 − 0,05 = 4 mA. β = I_C/I_B = 4/0,05 = 80. α = I_C/I_E = 4/4,05 = 0,988, her zaman 1'den biraz küçük. Kontrol: β/(β + 1) = 80/81 = 0,988. 81, I_E/I_B ile çıkar."},
+ {t:"Düğüm", q:"12 V kaynak 2 Ω üzerinden A düğümüne bağlı. A'dan toprağa 4 Ω var. Ayrıca 3 A'lik akım kaynağı topraktan A düğümüne akım basıyor. V_A kaç?", o:["4 V","8 V","12 V","16 V"], c:2,
+  a:"A'dan çıkan akımlar = A'ya giren akım: (V_A − 12)/2 + V_A/4 = 3. 4 ile çarp: 2V_A − 24 + V_A = 12, V_A = 12 V. 8 V akım kaynağını unutunca, 4 V de yönünü ters alınca çıkar."},
+ {t:"Doğrultucu", q:"Tepe değeri 20 V olan sinüs köprü tipi tam dalga doğrultucuya giriyor, diyotlar Si. Çıkışın DC (ortalama) değeri kaç?", o:["12,72 V","6,36 V","12,27 V","11,83 V"], c:3,
+  a:"Köprüde akım her an iki diyottan geçer, çıkış tepesi 20 − 1,4 = 18,6 V. Tam dalga: V_DC = 0,636·18,6 = 11,83 V. 12,72 diyot düşümü yok sayılınca, 12,27 tek diyot düşülünce, 6,36 yarım dalga (0,318) ile çıkar."},
+ {t:"JFET", q:"n-kanal JFET: I_DSS = 12 mA, V_P = −6 V, V_GS = −2 V. I_D kaç?", o:["8 mA","5,33 mA","21,33 mA","1,33 mA"], c:1,
+  a:"I_D = 12·(1 − (−2)/(−6))² = 12·(1 − 1/3)² = 12·4/9 = 5,33 mA. 8 mA kare alınmayınca, 21,33 mA eksiler götürülmeyip (1 + 1/3) alınınca çıkar."},
+ {t:"Thévenin", q:"20 V kaynak, seri 4 Ω, a ucundan toprağa (b) 6 Ω. a-b uçlarına bağlanan R_L'ye maksimum güç için R_L ve P_max kaç?", o:["R_L = 10 Ω, P = 10 W","R_L = 2,4 Ω, P = 60 W","R_L = 2,4 Ω, P = 15 W","R_L = 6 Ω, P = 6 W"], c:2,
+  a:"V_TH = 20·6/(4 + 6) = 12 V. R_TH için kaynağı kısa devre yap: 4 ∥ 6 = 2,4 Ω. R_L = R_TH = 2,4 Ω, P_max = V_TH²/(4R_TH) = 144/9,6 = 15 W. 60 W, paydadaki 4 unutulunca çıkar."},
+ {t:"L ve C", q:"24 V kaynak, seri 2 Ω ve 2 H bobin, sonra 4 Ω toprağa. 4 Ω'a paralel 1 F kondansatör var. Uzun süre sonra W_L ve W_C kaç?", o:["16 J, 128 J","32 J, 256 J","4 J, 8 J","16 J, 288 J"], c:0,
+  a:"DC'de uzun süre sonra bobin kısa devre, kondansatör açık devre. i_L = 24/(2 + 4) = 4 A, v_C = 4·4 = 16 V. W_L = ½·2·4² = 16 J, W_C = ½·1·16² = 128 J. 32/256 J ½ unutulunca, 288 J de v_C 24 V sanılınca çıkar."},
+ {t:"Diyot", q:"E = 10 V, R = 4,3 kΩ ve iki Si diyot seri: D₁ ileri yönde, D₂ ters yönde. I ve D₂ üzerindeki gerilim kaç?", o:["2 mA, 0,7 V","0, 10 V","2,16 mA, 0","0, 9,3 V"], c:1,
+  a:"Ters yöndeki D₂ açık devre gibidir, seri hatta akım akamaz: I = 0. Akım yoksa R'de ve D₁'de gerilim düşmez, kaynağın 10 V'unun hepsi D₂'nin üstünde kalır."},
+ {t:"E-MOSFET", q:"n-kanal E-MOSFET: V_T = 4 V, k = 0,3 mA/V², V_GS = 3 V. I_D kaç?", o:["0,3 mA","2,7 mA","0","14,7 mA"], c:2,
+  a:"V_GS = 3 V < V_T = 4 V, kanal oluşmamış, I_D = 0. Kontrol etmeden formüle sokarsan (3 − 4)² = 1 olur ve 0,3 mA gibi yanlış bir sonuç bulursun."},
+ {t:"Çevre", q:"Sol göz: 10 V kaynak, 2 Ω ve ortak 4 Ω. Sağ göz: ortak 4 Ω ve 4 Ω (kaynak yok). Sağdaki 4 Ω'luk dirençten geçen akım kaç?", o:["2,5 A","1,25 A","1,67 A","0,83 A"], c:1,
+  a:"Göz denklemleri: 6I₁ − 4I₂ = 10 ve −4I₁ + 8I₂ = 0. İkinciden I₁ = 2I₂, birinciye koy: 12I₂ − 4I₂ = 10, I₂ = 1,25 A. Kontrol: 4 ∥ 4 = 2 Ω, toplam 4 Ω, I₁ = 2,5 A, iki eşit dirence yarı yarıya bölünür."},
+ {t:"Op-amp", q:"Eviren yükselteç: R₁ = 2 kΩ, R_f = 10 kΩ, v_in = −0,6 V. v_out kaç?", o:["3 V","−3 V","3,6 V","−0,12 V"], c:0,
+  a:"v_out = −(R_f/R₁)·v_in = −5·(−0,6) = +3 V. Giriş zaten negatif, iki eksi artı yapar. 3,6 V evirmeyen formülüyle (1 + 5 = 6) çıkar."},
+ {t:"RL", q:"L = 1 H, R_TH = 2 Ω, i_L(0⁺) = 0, i_L(∞) = 5 A. t = 0,5 s anında i_L kaç?", o:["1,84 A","5 A","3,16 A","1,11 A"], c:2,
+  a:"τ = L/R_TH = 0,5 s, yani t = τ anındayız. i = 5 − 5e^(−1) = 5·0,632 = 3,16 A. Bir τ'da son değerin %63'üne varılır. 1,84 A sadece e^(−1) kısmı, 1,11 A de τ = R·L alınınca çıkar."},
+ {t:"BJT", q:"Ortak emiter bağlı transistör: I_C = 5 mA, V_CE = 8 V, P_Cmax = 30 mW. Durum ne?", o:["P = 40 mW, güvende","P = 40 mW, sınır aşılıyor","P = 1,6 mW, güvende","P = 13 mW, güvende"], c:1,
+  a:"P_C = V_CE·I_C = 8 V·5 mA = 40 mW. 40 > 30, transistör sınırı aşıyor, yanar."},
+ {t:"Thévenin", q:"Devrede bağımsız kaynak yok, sadece bağımlı kaynak ve dirençler var. Thévenin eşdeğeri için hangisi doğru?", o:["V_TH = 0. R_TH'yi uçlara test kaynağı bağlayıp R_TH = v_test / i_test ile bulursun.","V_TH bağımlı kaynağın değeridir, R_TH = V_oc / i_sc.","Bağımlı kaynağı kısa devre yapıp dirençleri toplarsın.","Thévenin eşdeğeri bulunamaz."], c:0,
+  a:"Bağımsız kaynak yoksa devreyi hiçbir şey sürmez: V_oc = 0, i_sc = 0, V_oc/i_sc = 0/0 olur. Bu yüzden uçlara 1 A ya da 1 V test kaynağı bağlanır. Bağımlı kaynak asla sıfırlanmaz."},
+ {t:"Diyot", q:"Sıcaklık artınca silikon diyotta ne olur?", o:["İleri yön eşik gerilimi artar, ters akım azalır","Hiçbir şey değişmez","İleri yön eşik gerilimi düşer, ters akım azalır","İleri yön eşik gerilimi düşer, ters akım artar"], c:3,
+  a:"Sıcaklık diyota enerji ekler: iletime geçmek için daha az gerilim gerekir ve ters yöndeki sızıntı akımı artar. Germanyum bu değişime silikondan daha duyarlıdır."},
+ {t:"FET", q:"Hangisi FET için YANLIŞ?", o:["Gerilimle kontrol edilir","Giriş empedansı çok yüksektir","İki tür taşıyıcıyla çalışır (bipolar)","BJT'ye göre sıcaklığa daha az duyarlıdır"], c:2,
+  a:"FET tek taşıyıcılıdır (unipolar): n-kanalda sadece elektron, p-kanalda sadece delik taşır. 'Bipolar' BJT'nin adındaki 'bi'."}
+];
+const L = "ABCD";
+const liste = document.getElementById("liste");
+const $ = id => document.getElementById(id);
+let dogru = 0, cev = 0, bas = null, tik = null;
+const yanlisKonu = [];
+
+function sureYaz(){
+  const s = Math.floor((Date.now() - bas) / 1000);
+  $("sure").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function kur(){
+  liste.textContent = "";
+  dogru = 0; cev = 0; bas = null; yanlisKonu.length = 0;
+  clearInterval(tik); $("sure").textContent = "00:00";
+  $("dogru").textContent = "0"; $("cev").textContent = "0 / " + S.length;
+  $("sonuc").hidden = true;
+  S.forEach((s, i) => {
+    const sec = document.createElement("section"); sec.className = "q";
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = s.t;
+    const h = document.createElement("h2");
+    const no = document.createElement("span"); no.textContent = (i + 1) + ". ";
+    h.append(no, s.q);
+    const ops = document.createElement("div"); ops.className = "ops";
+    const ac = document.createElement("div"); ac.className = "ac"; ac.hidden = true; ac.setAttribute("aria-live", "polite");
+    const btns = s.o.map((t, j) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.textContent = L[j] + ")  " + t;
+      b.addEventListener("click", () => sec_(j));
+      ops.append(b); return b;
+    });
+    function sec_(j){
+      if (bas === null){ bas = Date.now(); tik = setInterval(sureYaz, 1000); }
+      btns.forEach((b, k) => {
+        b.disabled = true;
+        if (k === s.c) b.classList.add("dogru");
+        else if (k === j) b.classList.add("yanlis");
+        else b.classList.add("soluk");
+      });
+      const ok = j === s.c;
+      if (ok) dogru++; else yanlisKonu.push(s.t);
+      cev++;
+      const st = document.createElement("strong");
+      st.textContent = ok ? "Doğru." : "Yanlış, doğrusu " + L[s.c] + ".";
+      ac.textContent = ""; ac.append(st, s.a); ac.hidden = false;
+      $("dogru").textContent = dogru; $("cev").textContent = cev + " / " + S.length;
+      if (cev === S.length) bitir();
+    }
+    sec.append(tag, h, ops, ac);
+    liste.append(sec);
+  });
+}
+function bitir(){
+  clearInterval(tik); sureYaz();
+  $("sb").textContent = S.length + " soruda " + dogru + " doğru, süre " + $("sure").textContent;
+  const k = [...new Set(yanlisKonu)];
+  $("sm").textContent = k.length ? "Tekrar bakman gereken konular: " + k.join(", ") + "." : "Hepsi doğru. Sınava hazırsın.";
+  $("sonuc").hidden = false;
+  $("sonuc").scrollIntoView();
+}
+$("yeniden").addEventListener("click", () => { kur(); window.scrollTo(0, 0); });
+kur();
+}
+</script>
+</body>
+</html>

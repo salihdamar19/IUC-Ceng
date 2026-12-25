@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devreler final görselleri</title>
+<meta name="claude:search" content="Devreler ve Sistemler finaline hazırlık için etkileşimli devre görselleri. Thévenin, maksimum güç, op-amp, RL/RC geçişi, diyot, doğrultucu ve zener devrelerinde sürgü ve düğmelerle akımın nasıl aktığı gösterilir. Her bölümde çözüm adımları ve formül özeti var; çalışma notu ya da formül kâğıdı gibi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#111827,#e8ecf4);--mute:light-dark(#4b5563,#a3adc2);--line:light-dark(#dde2ea,#1f2b4a);--panel:light-dark(#f1f4f9,#0f1a3a);--wire:light-dark(#374151,#b7c0d4);--band:#0b1f4b;--cur:#ff6a00;--mag:#e0115f;--magt:light-dark(#b00d4b,#ff6b9e);
+--okt:light-dark(#0f6b35,#6fdc9a);--okb:light-dark(#e2f4e9,#12301f);--wnt:light-dark(#7a4f00,#f3c66a);--wnb:light-dark(#fbf0d6,#2e2610);--bdt:light-dark(#a3241c,#ff9389);--bdb:light-dark(#fbe5e3,#3a1612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:760px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{font:700 clamp(32px,7vw,48px)/1.05 'Red Hat Display',sans-serif;margin:0 0 10px}
+header p{margin:0 0 18px;color:#c9d3ea;max-width:60ch}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding-bottom:4px}
+.scroll a{flex:none;color:#fff;text-decoration:none;border:1px solid #3a5288;border-radius:999px;padding:8px 14px;font-size:15px}
+.scroll a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+section{border-bottom:1px solid var(--line)}
+h2{font:700 clamp(26px,5vw,34px)/1.1 'Red Hat Display',sans-serif;margin:0 0 8px}
+h3{font:600 18px/1.3 'Red Hat Text',sans-serif;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--mute)}
+svg{display:block;width:100%;height:auto;margin:8px 0}
+svg .t{font:600 22px 'Red Hat Text',sans-serif;fill:var(--ink)}
+svg .s{font:400 19px 'Red Hat Text',sans-serif;fill:var(--mute)}
+.w{stroke:var(--wire);stroke-width:2;fill:none}
+.fl,.fz{fill:none;stroke-dasharray:9 5;transition:opacity .3s}
+.fl{stroke:var(--cur)}.fz{stroke:var(--mag)}
+@media (prefers-reduced-motion:no-preference){.fl,.fz{animation:ak 1s linear infinite}.fl.ters{animation-direction:reverse}}
+@keyframes ak{to{stroke-dashoffset:-28}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:600 15px 'Red Hat Text',sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.sl{display:flex;align-items:center;gap:12px;margin:6px 0;color:var(--mute)}
+.sl label{min-width:72px}.sl input{flex:1;accent-color:var(--mag);height:44px}.sl output{min-width:72px;text-align:end;font-weight:600;color:var(--ink)}
+.kart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:8px 0 4px}
+.kart div{background:var(--panel);border-radius:10px;padding:10px 14px}
+.kart small{display:block;color:var(--mute);font-size:14px}
+.kart b{font-size:21px;font-weight:600}
+.durum{display:inline-block;padding:6px 12px;border-radius:10px;font-size:15px;font-weight:600;margin:4px 0}
+.ok{background:var(--okb);color:var(--okt)}.wn{background:var(--wnb);color:var(--wnt)}.bd{background:var(--bdb);color:var(--bdt)}
+.formul{border:2px solid var(--mag);border-radius:12px;padding:12px 16px;margin:14px 0 4px}
+.formul b{color:var(--magt)}
+ol,ul{padding-left:1.3em;margin:0 0 12px}li{margin:3px 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}th{color:var(--mute);font-weight:600}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Devreler final görselleri</h1>
+<p>Sürgüleri kaydır, düğmelere bas: turuncu kesikli çizgi akım, çizgi ne kadar kalınsa akım o kadar büyük.</p>
+<nav class="scroll" aria-label="Bölümler">
+<a href="#thevenin">Thévenin</a><a href="#guc">Maks. güç</a><a href="#opamp">Op-amp</a><a href="#lc">L ve C</a><a href="#rlrc">RL / RC</a><a href="#diyot">Diyot</a><a href="#dogrultucu">Doğrultucu</a><a href="#zener">Zener</a>
+</nav>
+</div></header>
+
+<section id="thevenin" class="band"><div class="in">
+<h2>Thévenin: iki ölçümle tanı</h2>
+<p class="lead">Karışık devreyi tek kaynak + tek seri direnç yap. Uçları boş bırakınca V_oc, telle bağlayınca i_sc. R_TH = V_oc / i_sc.</p>
+<div class="btns"><button id="tA" aria-pressed="true">1. Uçlar boş</button><button id="tK" aria-pressed="false">2. Uçlar telle bağlı</button></div>
+<svg viewBox="0 0 680 300" role="img" aria-label="5 amper kaynak, 10 ohm, bağımlı kaynak ve 2 ohm direnç">
+<defs><marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--wire)"/></marker></defs>
+<path class="w" d="M90 136V80H240V125M240 195V240H90V184M240 80H326M374 80H430M490 80H575M240 240H575"/>
+<path class="fl" id="tf1" d="M240 240H90V184M90 136V80H240"/>
+<path class="fl" id="tf2" d="M240 80V125M240 195V240"/>
+<path class="fl" id="tf3" d="M240 80H326M374 80H430M490 80H580V240H240"/>
+<line id="tsc" x1="580" y1="85" x2="580" y2="235" stroke="var(--wire)" stroke-width="3"/>
+<circle class="w" cx="90" cy="160" r="24"/>
+<line x1="90" y1="174" x2="90" y2="150" stroke="var(--wire)" stroke-width="2" marker-end="url(#ok)"/>
+<polyline class="w" points="240,125 252,131 228,143 252,155 228,167 252,179 228,190 240,195"/>
+<polygon class="w" points="326,80 350,56 374,80 350,104"/>
+<text class="t" x="339" y="87" text-anchor="middle">−</text><text class="t" x="362" y="87" text-anchor="middle">+</text>
+<polyline class="w" points="430,80 435,68 445,92 455,68 465,92 475,68 485,92 490,80"/>
+<circle cx="580" cy="80" r="6" fill="var(--bg)" stroke="var(--wire)" stroke-width="2"/><circle cx="580" cy="240" r="6" fill="var(--bg)" stroke="var(--wire)" stroke-width="2"/>
+<text class="t" x="598" y="87">a</text><text class="t" x="598" y="247">b</text>
+<text class="t" x="16" y="168">5 A</text>
+<text class="t" x="150" y="168">10 Ω</text>
+<text class="s" x="264" y="170" id="ti"></text><text class="s" x="264" y="196" id="tv"></text>
+<text class="t" x="350" y="34" text-anchor="middle">3·i₁₀</text><text class="s" x="340" y="130" text-anchor="middle" id="td"></text>
+<text class="t" x="460" y="44" text-anchor="middle">2 Ω</text><text class="s" x="418" y="130" id="t2"></text>
+<text class="s" x="565" y="168" text-anchor="end" id="tab"></text>
+</svg>
+<div class="kart"><div><small>10 Ω'dan geçen i₁₀</small><b id="tm1"></b></div><div><small>a'dan çıkan akım</small><b id="tm2"></b></div><div><small>a-b gerilimi</small><b id="tm3"></b></div></div>
+<h3>Çözüm (hocanın sorusu)</h3>
+<ol>
+<li><b>Uçlar boş:</b> akımın tek yolu 10 Ω, i₁₀ = 5 A. V_oc = 10·5 + 3·5 = <b>65 V</b>. 2 Ω'da akım yok, gerilim düşmez.</li>
+<li><b>Uçlar telle bağlı:</b> KCL ile i₁₀ + i_sc = 5. KVL ile 10·i₁₀ + 3·i₁₀ = 2·i_sc. Çözünce i₁₀ = 0,67 A, <b>i_sc = 4,33 A</b>.</li>
+<li><b>R_TH</b> = 65 / 4,33 = <b>15 Ω</b>.</li>
+</ol>
+<div class="formul"><b>İki tuzak:</b> V_oc'ta bağımlı kaynağın gerilimini de ekle (direnç akımsız kalır, bağımlı kaynak kalmaz). Kısa devrede kontrol akımını baştan hesapla. Sadece bağımlı kaynak varsa uca 1 A test kaynağı bağla, R_TH = v_test / 1.</div>
+</div></section>
+
+<section id="guc" class="band"><div class="in">
+<h2>Maksimum güç: R_L = R_TH</h2>
+<p class="lead">65 V ve 15 Ω'luk Thévenin devresine yük bağla. Yük küçükse gerilim, büyükse akım az kalır; tepe tam ortada.</p>
+<div class="sl"><label for="gR">Yük R_L</label><input id="gR" type="range" min="1" max="60" step="1" value="4"><output id="gRo"></output></div>
+<svg viewBox="0 0 680 310" role="img" aria-label="Yük direncine göre güç eğrisi, tepe 15 ohm">
+<path d="M70 30V240H640" fill="none" stroke="var(--line)" stroke-width="2"/>
+<path id="gC" fill="none" stroke="var(--band)" stroke-width="3" style="stroke:light-dark(#0b1f4b,#7ea2ff)"/>
+<line id="gD" stroke="var(--mag)" stroke-width="2" stroke-dasharray="5 5"/>
+<circle id="gP" r="9" fill="var(--mag)"/>
+<text class="s" x="74" y="22">Yükün gücü (W)</text>
+<text class="s" x="62" y="246" text-anchor="end">0</text><text class="s" x="62" y="156" text-anchor="end">35</text><text class="s" x="62" y="66" text-anchor="end">70</text>
+<text class="s" x="212" y="270" text-anchor="middle">15</text><text class="s" x="355" y="270" text-anchor="middle">30</text><text class="s" x="497" y="270" text-anchor="middle">45</text><text class="s" x="630" y="270" text-anchor="middle">60</text>
+<text class="s" x="640" y="300" text-anchor="end">R_L (Ω)</text>
+</svg>
+<div class="kart"><div><small>Akım</small><b id="gA"></b></div><div><small>Yük gerilimi</small><b id="gV"></b></div><div><small>Yükün gücü</small><b id="gW"></b></div></div>
+<div class="formul"><b>P_max = V_TH² / (4·R_TH)</b>, yük R_L = R_TH iken. Burada 65² / 60 = 70,4 W.</div>
+</div></section>
+
+<section id="opamp" class="band"><div class="in">
+<h2>Op-amp: akım girişe girmez</h2>
+<p class="lead">İki kural: girişlere akım girmez, iki girişin gerilimi eşittir. + toprakta ise − ucu da 0 V; R₁'den gelen akımın tamamı R_f'den geçmek zorunda.</p>
+<div class="sl"><label for="oV">v_in</label><input id="oV" type="range" min="-1.5" max="1.5" step="0.5" value="1"><output id="oVo"></output></div>
+<div class="sl"><label for="oR">R_f</label><input id="oR" type="range" min="10" max="100" step="10" value="50"><output id="oRo"></output></div>
+<svg viewBox="0 0 680 300" role="img" aria-label="Eviren kuvvetlendirici">
+<path class="w" d="M75 150H130M200 150H330M270 150V60H340M410 60H500V175M430 175H595M330 200H290V240M272 240H308M279 248H301M286 256H294"/>
+<path class="fl" id="oF" d="M75 150H130M200 150H270V60H340M410 60H500V175H430"/>
+<polyline class="w" points="130,150 135,138 145,162 155,138 165,162 175,138 185,162 195,138 200,150"/>
+<polyline class="w" points="340,60 345,48 355,72 365,48 375,72 385,48 395,72 405,48 410,60"/>
+<polygon class="w" points="330,120 330,230 430,175"/>
+<text class="t" x="340" y="158">−</text><text class="t" x="340" y="208">+</text>
+<circle cx="70" cy="150" r="6" fill="var(--bg)" stroke="var(--wire)" stroke-width="2"/><circle cx="600" cy="175" r="6" fill="var(--bg)" stroke="var(--wire)" stroke-width="2"/>
+<circle cx="270" cy="150" r="5" fill="var(--wire)"/>
+<text class="t" x="40" y="128">v_in</text>
+<text class="t" x="165" y="124" text-anchor="middle">R₁ 10 kΩ</text>
+<text class="t" x="375" y="30" text-anchor="middle" id="oRl"></text>
+<text class="s" x="262" y="184" text-anchor="end">V₋ = 0 V</text>
+<text class="s" x="290" y="284" text-anchor="middle">toprak 0 V</text>
+<text class="t" x="572" y="156">v_out</text>
+</svg>
+<div class="kart"><div><small>R₁ ve R_f akımı</small><b id="oA"></b></div><div><small>Op-amp'a giren</small><b>0 mA</b></div><div><small>v_out</small><b id="oO"></b></div></div>
+<div class="tbl"><table>
+<thead><tr><th>Devre</th><th>Çıkış</th></tr></thead>
+<tbody>
+<tr><td>Eviren</td><td>−(R_f / R₁)·v_in</td></tr>
+<tr><td>Evirmeyen (giriş + uçta)</td><td>(1 + R_f / R₁)·v_in</td></tr>
+<tr><td>Tampon</td><td>v_in</td></tr>
+<tr><td>Toplayıcı</td><td>−R_f·(v₁/R₁ + v₂/R₂ + …)</td></tr>
+<tr><td>İntegratör (R_f yerine C)</td><td>−(1 / RC)·∫v_in dt</td></tr>
+</tbody></table></div>
+<div class="formul"><b>Formül arama:</b> − ucuna KCL yaz. Her girişin akımını ayrı bul, hepsi R_f'den geçer. Çıkış besleme gerilimini (örneğin ±18 V) geçemez.</div>
+</div></section>
+
+<section id="lc" class="band"><div class="in">
+<h2>L ve C: DC'de kopuk ya da tel</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Kondansatör C</th><th>Endüktans L</th></tr></thead>
+<tbody>
+<tr><td>Denklem</td><td>i = C·dv/dt</td><td>v = L·di/dt</td></tr>
+<tr><td>DC, uzun süre sonra</td><td><b>açık devre</b></td><td><b>kısa devre</b></td></tr>
+<tr><td>Ani değişmez</td><td>gerilimi v_C</td><td>akımı i_L</td></tr>
+<tr><td>Enerji (J)</td><td>½·C·v²</td><td>½·L·i²</td></tr>
+<tr><td>Seri</td><td>C₁C₂ / (C₁+C₂)</td><td>L₁ + L₂</td></tr>
+<tr><td>Paralel</td><td>C₁ + C₂</td><td>L₁L₂ / (L₁+L₂)</td></tr>
+</tbody></table></div>
+<p>DC'de her şey durunca dv/dt = 0 ve di/dt = 0 olur: C'den akım geçmez, L'nin üstünde gerilim kalmaz. Gerilimi ya da akımı bir anda zıplasaydı sonsuz akım ya da gerilim gerekirdi, bu yüzden v_C(0⁻) = v_C(0⁺) ve i_L(0⁻) = i_L(0⁺).</p>
+</div></section>
+
+<section id="rlrc" class="band"><div class="in">
+<h2>RL / RC: başlangıçtan sona üstel</h2>
+<div class="formul"><b>x(t) = x(∞) + [x(0⁺) − x(∞)]·e^(−t/τ)</b><br>τ = L / R_TH veya τ = R_TH·C</div>
+<ol>
+<li><b>x(0⁺):</b> t &lt; 0 devresinde DC kararlı hal (C kopuk, L tel), v_C ya da i_L'yi bul. Ani değişmediği için 0⁺'da da aynı.</li>
+<li><b>x(∞):</b> t &gt; 0 devresinde DC kararlı hal.</li>
+<li><b>τ:</b> t &gt; 0 devresinde kaynakları öldür (gerilim kaynağı tel, akım kaynağı kopuk), L ya da C'nin uçlarından R_TH bul.</li>
+<li>Kalıba koy.</li>
+</ol>
+<p class="lead">Hocanın örneği (DS9): 50 V + 50·u(t) V, 2 Ω, 6 Ω ∥ 3 H. i(0⁺) = 25 A, i(∞) = 50 A, R_TH = 2 ∥ 6 = 1,5 Ω, τ = 2 s, i(t) = 50 − 25·e^(−0,5t) A.</p>
+<svg viewBox="0 0 680 310" role="img" aria-label="Akımın 25 amperden 50 ampere üstel yükselişi">
+<path d="M80 30V250H640" fill="none" stroke="var(--line)" stroke-width="2"/>
+<line x1="80" y1="50" x2="640" y2="50" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="34" y1="150" x2="80" y2="150" style="stroke:light-dark(#0b1f4b,#7ea2ff)" stroke-width="3"/>
+<polyline fill="none" style="stroke:light-dark(#0b1f4b,#7ea2ff)" stroke-width="3" points="80,150 107,127.9 134,110.6 161,97.2 188,86.8 242,72.3 296,63.5 350,58.2 404,55 512,51.8 620,50.7"/>
+<circle cx="80" cy="150" r="7" fill="var(--cur)"/><circle cx="188" cy="86.8" r="7" fill="var(--mag)"/><circle cx="620" cy="50.7" r="7" fill="var(--mag)"/>
+<text class="s" x="72" y="156" text-anchor="end">25</text><text class="s" x="72" y="56" text-anchor="end">50</text><text class="s" x="72" y="256" text-anchor="end">0</text>
+<text class="s" x="84" y="22">i (A)</text>
+<text class="s" x="30" y="138">t&lt;0</text>
+<text class="s" x="92" y="182">başlangıç i(0⁺) = 25 A</text>
+<text class="s" x="198" y="128">1τ = 2 s: farkın %63'ü (40,8 A)</text>
+<text class="s" x="390" y="36">son değer i(∞) = 50 A</text>
+<text class="s" x="620" y="98" text-anchor="end">5τ = 10 s: %99, bitti</text>
+<text class="s" x="80" y="276" text-anchor="middle">0</text><text class="s" x="188" y="276" text-anchor="middle">2</text><text class="s" x="296" y="276" text-anchor="middle">4</text><text class="s" x="404" y="276" text-anchor="middle">6</text><text class="s" x="512" y="276" text-anchor="middle">8</text><text class="s" x="620" y="276" text-anchor="middle">10</text>
+<text class="s" x="640" y="302" text-anchor="end">t (s)</text>
+</svg>
+<p class="lead">RC alıştırması: 10 V + 20·u(t) V, 2 Ω, 8 Ω ∥ 0,1 F. v_C(0⁺) = 8 V, v_C(∞) = 24 V, R_TH = 1,6 Ω, τ = 0,16 s, v_C(t) = 24 − 16·e^(−t/0,16) V.</p>
+</div></section>
+
+<section id="diyot" class="band"><div class="in">
+<h2>Diyot: ya 0,7 V ya kopuk</h2>
+<p class="lead">Akım sadece anottan katoda geçer. Hesapta anahtar + 0,7 V'luk pil gibi düşün.</p>
+<div class="sl"><label for="dE">Kaynak E</label><input id="dE" type="range" min="-5" max="10" step="0.1" value="5"><output id="dEo"></output></div>
+<span class="durum" id="dS"></span>
+<svg viewBox="0 0 680 240" role="img" aria-label="Seri silisyum diyot ve 1 kiloohm direnç">
+<path class="w" d="M160 120V60H300M340 60H540V105M540 155V200H160V132"/>
+<path class="fl" id="dF" d="M160 120V60H300M340 60H540V105M540 155V200H160V132"/>
+<line x1="142" y1="120" x2="178" y2="120" stroke="var(--wire)" stroke-width="3"/>
+<line x1="151" y1="132" x2="169" y2="132" stroke="var(--wire)" stroke-width="3"/>
+<text class="s" x="184" y="116">+</text><text class="s" x="184" y="150">−</text>
+<polygon id="dD" points="300,44 300,76 340,60" stroke="var(--wire)" stroke-width="2"/>
+<line x1="340" y1="44" x2="340" y2="76" stroke="var(--wire)" stroke-width="3"/>
+<polyline class="w" points="540,105 552,110 528,120 552,130 528,140 552,150 540,155"/>
+<text class="t" x="10" y="134" id="dEl"></text>
+<text class="t" x="320" y="30" text-anchor="middle">Si diyot</text>
+<text class="s" x="320" y="104" text-anchor="middle" id="dVl"></text>
+<text class="t" x="566" y="128">R 1 kΩ</text>
+<text class="s" x="566" y="154" id="dRl"></text>
+</svg>
+<div class="kart"><div><small>V_D</small><b id="dVD"></b></div><div><small>V_R</small><b id="dVR"></b></div><div><small>I_D</small><b id="dID"></b></div></div>
+<div class="tbl"><table>
+<thead><tr><th>Malzeme</th><th>Eşik</th></tr></thead>
+<tbody><tr><td>Silisyum</td><td>0,7 V</td></tr><tr><td>Germanyum</td><td>0,3 V</td></tr><tr><td>GaAs</td><td>1,2 V</td></tr></tbody></table></div>
+<h3>Teori özeti</h3>
+<ul>
+<li>n-tipi: fazla elektron (çoğunluk elektron, azınlık delik). p-tipi: fazla delik (çoğunluk delik, azınlık elektron).</li>
+<li>pn ekleminde fakirleşmiş bölge oluşur. İleri kutuplama (p'ye +) bölgeyi daraltır, akım geçer. Ters kutuplama bölgeyi genişletir, sadece ters doyma akımı I_S sızar.</li>
+<li>Diyot denklemi: I = I_S·(e^(eV/ηkT) − 1), oda sıcaklığında e/kT ≈ 40 V⁻¹.</li>
+<li>Sıcaklık artınca ileri eşik düşer, ters akım artar. Germanyum en hassas.</li>
+<li>Ters gerilim çok büyürse zener bölgesi (delinme). Oraya sokmayan en büyük ters gerilim PIV.</li>
+</ul>
+<div class="formul"><b>Seri:</b> V_R = E − 0,7, I_D = V_R / R. <b>Paralel iki Si:</b> akım eşit bölünür (slayt: 28 mA → 14 + 14 mA). <b>Seri Si + Ge:</b> eşikler toplanır, 1,0 V.</div>
+</div></section>
+
+<section id="dogrultucu" class="band"><div class="in">
+<h2>Doğrultucu: AC'den DC</h2>
+<p class="lead">Köprüde dört diyot var. Kaynağın hangi ucu artıdaysa, akım o anda iletimdeki iki diyottan geçer (turuncu). İki yarım periyotta da yükten <b>aynı yönde</b> akar, yani çıkış hep artı.</p>
+<div class="btns"><button data-k="p" aria-pressed="true">Pozitif yarım periyot</button><button data-k="n" aria-pressed="false">Negatif yarım periyot</button></div>
+<svg viewBox="0 0 680 350" role="img" aria-label="Köprü doğrultucuda akım yolu">
+<path class="w" d="M80 156V40H330V70M80 204V320H330V270M330 70L430 170L330 270L230 170Z"/>
+<path class="w" d="M430 170H540V195M540 255V290H340A10 10 0 0 0 320 290H200V170H230"/>
+<path id="kP" fill="none" stroke="var(--cur)" stroke-width="6" stroke-linejoin="round" opacity=".85"/>
+<circle cx="80" cy="180" r="24" fill="var(--bg)" stroke="var(--wire)" stroke-width="2"/>
+<path d="M66 180q7 -12 14 0t14 0" fill="none" stroke="var(--wire)" stroke-width="2"/>
+<text class="t" id="kUst" x="56" y="150" text-anchor="end">+</text><text class="t" id="kAlt" x="56" y="226" text-anchor="end">−</text>
+<polyline class="w" points="540,195 528,200 552,210 528,220 552,230 528,240 552,250 540,255" fill="var(--bg)"/>
+<g id="kD1"><polygon points="388.49,128.49 363.03,120 380,103.03"/><line x1="380" y1="136.97" x2="396.97" y2="120"/></g>
+<g id="kD2"><polygon points="288.49,228.49 263.03,220 280,203.03"/><line x1="280" y1="236.97" x2="296.97" y2="220"/></g>
+<g id="kD3"><polygon points="388.49,211.51 380,236.97 363.03,220"/><line x1="396.97" y1="220" x2="380" y2="203.03"/></g>
+<g id="kD4"><polygon points="288.49,111.51 280,136.97 263.03,120"/><line x1="296.97" y1="120" x2="280" y2="103.03"/></g>
+<text class="s" x="402" y="108">D1</text><text class="s" x="222" y="242" text-anchor="end">D2</text>
+<text class="s" x="402" y="248">D3</text><text class="s" x="222" y="112" text-anchor="end">D4</text>
+<text class="t" x="562" y="222">R_L</text>
+<text class="t" x="450" y="160">+</text><text class="t" x="186" y="200" text-anchor="end">−</text>
+<text class="s" x="562" y="252">↓ hep aşağı</text>
+<text class="s" x="330" y="26" text-anchor="middle" id="kYaz"></text>
+</svg>
+<ul>
+<li><b>Yarım dalga</b> (tek diyot): pozitif yarı geçer, negatif yarı kesilir. Çıkış tepesi V_m − 0,7, ortalama <b>0,318·V_m</b>.</li>
+<li><b>Köprü</b> (dört diyot): her yarıda iki diyot iletir, iki yarı da geçer. Çıkış tepesi V_m − 1,4, ortalama <b>0,636·V_m</b>. PIV = V_m.</li>
+<li>0,636 = 2/π, bir tümseğin ortalaması. Yarım dalgada sürenin yarısı boş geçtiği için yarısı: 0,318.</li>
+</ul>
+<div class="btns"><button data-m="g" aria-pressed="true">Giriş</button><button data-m="y" aria-pressed="false">Yarım dalga</button><button data-m="t" aria-pressed="false">Tam dalga</button></div>
+<svg viewBox="0 0 680 260" role="img" aria-label="Doğrultucu dalga şekilleri">
+<line x1="60" y1="130" x2="640" y2="130" stroke="var(--line)" stroke-width="2"/>
+<line x1="60" y1="30" x2="60" y2="230" stroke="var(--line)" stroke-width="2"/>
+<path id="rG" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path id="rC" fill="none" style="stroke:light-dark(#0b1f4b,#7ea2ff)" stroke-width="3"/>
+<line id="rD" x1="60" x2="640" stroke="var(--mag)" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text class="s" x="54" y="46" text-anchor="end">+V_m</text><text class="s" x="54" y="136" text-anchor="end">0</text><text class="s" x="54" y="226" text-anchor="end">−V_m</text>
+<text class="s" x="636" y="22" text-anchor="end" id="rL"></text>
+</svg>
+<div class="kart"><div><small>Diyot sayısı</small><b id="rN"></b></div><div><small>DC çıkış</small><b id="rV"></b></div></div>
+<ul>
+<li>Rezervuar (filtre) kondansatörü çıkışı tepeler arasında düz tutar.</li>
+<li>Seri kırpıcı diyotu ileri kutuplamayan kısmı keser, paralel kırpıcı ileri kutuplayan kısmı keser. Diyota seri bir DC pil kırpma seviyesini kaydırır.</li>
+<li>Soruda Si belirtilmişse tepeden 0,7 V düş (köprüde 1,4 V).</li>
+</ul>
+</div></section>
+
+<section id="zener" class="band"><div class="in">
+<h2>Zener: taşma borusu</h2>
+<p class="lead">Ters yönde çalışır. Gerilim V_Z'ye ulaşınca açılır, yükü V_Z'de tutar ve fazla akımı toprağa boşaltır. Burada V_Z = 10 V, R = 1 kΩ, R_L = 2 kΩ.</p>
+<div class="sl"><label for="zV">Giriş V_i</label><input id="zV" type="range" min="3" max="30" step="0.5" value="9"><output id="zVo"></output></div>
+<span class="durum" id="zS"></span>
+<svg viewBox="0 0 680 260" role="img" aria-label="Zener regülatör devresi">
+<path class="w" d="M90 110V70H170M240 70H540V110M540 170V230H90V150M330 70V115M330 150V230"/>
+<path class="fl" id="zR" d="M90 110V70H170M240 70H330"/>
+<path class="fz" id="zZ" d="M330 70V115M330 150V230"/>
+<path class="fl" id="zL" d="M330 70H540V110M540 170V230"/>
+<path class="fl" id="zB" d="M540 230H90V150"/>
+<circle class="w" cx="90" cy="130" r="20"/>
+<text class="s" x="90" y="126" text-anchor="middle">+</text><text class="s" x="90" y="146" text-anchor="middle">−</text>
+<polyline class="w" points="170,70 175,58 185,82 195,58 205,82 215,58 225,82 235,58 240,70"/>
+<polygon id="zD" points="314,150 346,150 330,115" stroke="var(--wire)" stroke-width="2"/>
+<path d="M311 123L317 115H343L349 107" fill="none" stroke="var(--wire)" stroke-width="3"/>
+<polyline class="w" points="540,110 552,115 528,125 552,135 528,145 552,155 528,165 540,170"/>
+<circle cx="330" cy="70" r="5" fill="var(--wire)"/>
+<text class="t" x="20" y="137">V_i</text>
+<text class="t" x="205" y="40" text-anchor="middle">R 1 kΩ</text>
+<text class="s" x="205" y="104" text-anchor="middle" id="zlr"></text>
+<text class="t" x="358" y="130">zener</text><text class="s" x="358" y="156">V_Z 10 V</text>
+<text class="s" x="318" y="208" text-anchor="end" id="zlz"></text>
+<text class="t" x="562" y="128">R_L 2k</text>
+<text class="s" x="562" y="154" id="zlv"></text>
+<text class="s" x="562" y="208" id="zll"></text>
+</svg>
+<div class="kart"><div><small>Zener yokken V</small><b id="zm0"></b></div><div><small>Yük V_L</small><b id="zm1"></b></div><div><small>I_R</small><b id="zm2"></b></div><div><small>I_L</small><b id="zm3"></b></div><div><small>I_Z = I_R − I_L</small><b id="zm4"></b></div></div>
+<ol>
+<li>Zeneri çıkar, yükteki gerilimi bul: V = V_i·R_L / (R + R_L).</li>
+<li>V ≥ V_Z ise zener iletimde, V_L = V_Z. Değilse zener açık devre, V_L = V.</li>
+<li>I_R = (V_i − V_Z) / R, I_L = V_Z / R_L, <b>I_Z = I_R − I_L</b>.</li>
+<li><b>P_Z = V_Z·I_Z</b>.</li>
+</ol>
+<p class="lead">Alıştırma: 16 V, 1 kΩ, V_Z 10 V, R_L 3 kΩ. V = 12 V ≥ 10, I_R = 6 mA, I_L = 3,33 mA, I_Z = 2,67 mA, P_Z = 26,7 mW.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Transistör kısa notları</h2>
+<p class="lead">Sembolde üç bacak var: soldan baz (B), yukarı kolektör (C), aşağı emiter (E). Ok sadece emiter bacağında olur. O ok, B ile E arasındaki diyotun okudur ve p'den n'ye bakar.</p>
+<svg viewBox="0 0 680 320" role="img" aria-label="npn ve pnp transistör sembolleri">
+<g>
+<path class="w" d="M80 130H160M160 110L230 70V30M160 150L230 190V240"/>
+<line x1="160" y1="92" x2="160" y2="168" stroke="var(--wire)" stroke-width="7"/>
+<polygon points="219.5,184 195.9,180.9 204.9,165.3" fill="var(--mag)" stroke="var(--mag)" stroke-width="2"/>
+<text class="t" x="70" y="137" text-anchor="end">B</text><text class="t" x="245" y="45">C</text><text class="t" x="245" y="240">E</text>
+<text class="t" x="160" y="285" text-anchor="middle">npn</text>
+<text class="s" x="160" y="312" text-anchor="middle">ok DIŞARI: B (p) → E (n)</text>
+</g>
+<g>
+<path class="w" d="M420 130H500M500 110L570 70V30M500 150L570 190V240"/>
+<line x1="500" y1="92" x2="500" y2="168" stroke="var(--wire)" stroke-width="7"/>
+<polygon points="524.5,164 539.1,182.7 548.1,167.1" fill="var(--mag)" stroke="var(--mag)" stroke-width="2"/>
+<text class="t" x="410" y="137" text-anchor="end">B</text><text class="t" x="585" y="45">C</text><text class="t" x="585" y="240">E</text>
+<text class="t" x="500" y="285" text-anchor="middle">pnp</text>
+<text class="s" x="500" y="312" text-anchor="middle">ok İÇERİ: E (p) → B (n)</text>
+</g>
+</svg>
+<ul>
+<li><b>BJT</b> (npn, pnp; E, B, C): akımla kontrol edilir. I_E = I_C + I_B, I_C ≈ I_E, V_BE ≈ 0,7 V (Si). β = I_C / I_B.</li>
+<li>Bölgeler: aktif (kuvvetlendirici), kesim (akım yok), doyma (tam açık, gerilim az). Güç: P = V_CE·I_C.</li>
+<li>Bağlantılar: ortak baz, ortak emetör (giriş baz, çıkış kollektör), ortak kollektör (giriş baz, çıkış emetör).</li>
+<li><b>FET</b> gerilimle kontrol edilir, tek taşıyıcılıdır, giriş empedansı yüksektir, sıcaklığa daha az duyarlıdır. BJT'nin kazancı daha yüksektir.</li>
+<li><b>JFET</b> ve <b>D-MOSFET</b>: I_D = I_DSS·(1 − V_GS / V_P)². D-MOSFET V_GS &gt; 0 iken de çalışır (zenginleştirme modu).</li>
+<li><b>E-MOSFET</b>: I_D = k·(V_GS − V_T)², k = I_D(on) / (V_GS(on) − V_T)², V_DSsat = V_GS − V_T. Kanal yoktur, V_GS &gt; V_T olunca oluşur.</li>
+<li><b>CMOS</b>: p ve n kanallı MOSFET birlikte. Yüksek giriş empedansı, hızlı anahtarlama, düşük güç.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="in">Kaynak: Fatih Keleş, Devreler ve Sistemler ders notları DS5–DS11 ve DS-S2 çözümleri.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const f=(x,k)=>(Math.abs(x)<1e-9?0:x).toFixed(k).replace('.',',').replace('-','−');
+const W=(el,w,on)=>{el.style.strokeWidth=w;el.style.opacity=on?1:0};
+
+const T={a:{ti:'i₁₀ = 5 A',tv:'üstünde 50 V',td:'+15 V ekler',t2:'0 V (akım yok)',tab:'V_oc = 65 V',m1:'5 A',m2:'0 A',m3:'65 V',w:[5,5,0]},
+k:{ti:'i₁₀ = 0,67 A',tv:'üstünde 6,67 V',td:'+2 V ekler',t2:'8,67 V düşer',tab:'i_sc = 4,33 A',m1:'0,67 A',m2:'4,33 A',m3:'0 V',w:[5,1.8,4.5]}};
+const tev=k=>{const d=T[k];for(const i of ['ti','tv','td','t2','tab'])$(i).textContent=d[i];
+$('tm1').textContent=d.m1;$('tm2').textContent=d.m2;$('tm3').textContent=d.m3;
+['tf1','tf2','tf3'].forEach((id,n)=>W($(id),d.w[n],d.w[n]>0));
+$('tsc').style.opacity=k==='k'?1:0;
+$('tA').setAttribute('aria-pressed',k==='a');$('tK').setAttribute('aria-pressed',k==='k');};
+$('tA').addEventListener('click',()=>tev('a'));$('tK').addEventListener('click',()=>tev('k'));tev('a');
+
+const gX=r=>70+r*9.5,gY=p=>240-p*18/7,gP=r=>65*65*r/((15+r)**2);
+let gs='M70 240';for(let r=0.5;r<=60;r+=0.5)gs+='L'+gX(r).toFixed(1)+' '+gY(gP(r)).toFixed(1);$('gC').setAttribute('d',gs);
+const guc=()=>{const r=+$('gR').value,i=65/(15+r),x=gX(r),y=gY(gP(r));
+$('gRo').textContent=r+' Ω';$('gA').textContent=f(i,2)+' A';$('gV').textContent=f(i*r,1)+' V';$('gW').textContent=f(gP(r),1)+' W';
+$('gP').setAttribute('cx',x);$('gP').setAttribute('cy',y);
+for(const [a,b] of [['x1',x],['x2',x],['y1',y],['y2',240]])$('gD').setAttribute(a,b);};
+$('gR').addEventListener('input',guc);guc();
+
+const op=()=>{const v=+$('oV').value,r=+$('oR').value,i=v/10;
+$('oVo').textContent=f(v,1)+' V';$('oRo').textContent=r+' kΩ';$('oRl').textContent='R_f '+r+' kΩ';
+$('oA').textContent=f(i,2)+' mA';$('oO').textContent=f(-i*r,1)+' V';
+const e=$('oF');W(e,2+Math.abs(i)*24,v!==0);e.setAttribute('class',v<0?'fl ters':'fl');};
+$('oV').addEventListener('input',op);$('oR').addEventListener('input',op);op();
+
+const dy=()=>{const E=+$('dE').value,on=E>=0.7,vd=on?0.7:E,vr=on?E-0.7:0;
+$('dEo').textContent=f(E,1)+' V';$('dEl').textContent='E '+f(E,1)+' V';
+$('dVD').textContent=f(vd,1)+' V';$('dVR').textContent=f(vr,1)+' V';$('dID').textContent=f(vr,2)+' mA';
+$('dVl').textContent='V_D = '+f(vd,1)+' V';$('dRl').textContent='V_R = '+f(vr,1)+' V';
+W($('dF'),2+vr*0.6,on);$('dD').style.fill=on?'var(--cur)':'transparent';
+const s=$('dS');
+if(on){s.textContent='İletimde: diyot 0,7 V alır, kalanı dirence';s.className='durum ok';}
+else if(E>=0){s.textContent='Eşiğin altında: akım yok, V_D = E';s.className='durum wn';}
+else{s.textContent='Ters kutuplama: açık devre, V_D = E';s.className='durum bd';}};
+$('dE').addEventListener('input',dy);dy();
+
+const yol=g=>{let s='';for(let k=0;k<=290;k++){const t=k/290*6*Math.PI;s+=(k?'L':'M')+(60+k*2)+' '+(130-90*g(Math.sin(t))).toFixed(1);}return s;};
+$('rG').setAttribute('d',yol(v=>v));
+const R={g:{g:v=>v,dc:0,n:'—',v:'0 (ortalama sıfır)'},y:{g:v=>Math.max(v,0),dc:0.318,n:'1',v:'0,318·V_m'},t:{g:v=>Math.abs(v),dc:0.636,n:'4 (köprü)',v:'0,636·V_m'}};
+const dg=m=>{const o=R[m],y=130-90*o.dc;$('rC').setAttribute('d',yol(o.g));$('rD').setAttribute('y1',y);$('rD').setAttribute('y2',y);
+$('rN').textContent=o.n;$('rV').textContent=o.v;$('rL').textContent='DC = '+o.v;
+document.querySelectorAll('button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));};
+document.querySelectorAll('button[data-m]').forEach(b=>b.addEventListener('click',()=>dg(b.dataset.m)));dg('g');
+
+const zn=()=>{const vi=+$('zV').value,v0=vi*2/3,on=v0>=10,vl=on?10:v0,ir=on?vi-10:vi/3,il=vl/2,iz=on?ir-il:0;
+$('zVo').textContent=f(vi,1)+' V';$('zm0').textContent=f(v0,2)+' V';$('zm1').textContent=f(vl,2)+' V';
+$('zm2').textContent=f(ir,2)+' mA';$('zm3').textContent=f(il,2)+' mA';$('zm4').textContent=f(iz,2)+' mA';
+$('zlr').textContent='I_R = '+f(ir,2)+' mA';$('zlz').textContent='I_Z = '+f(iz,2)+' mA';$('zlv').textContent='V_L = '+f(vl,2)+' V';$('zll').textContent='I_L = '+f(il,2)+' mA';
+const w=x=>2+x*0.7;W($('zR'),w(ir),true);W($('zB'),w(ir),true);W($('zL'),w(il),true);W($('zZ'),w(iz),on&&iz>0.01);
+$('zD').style.fill=on?'var(--mag)':'transparent';
+const s=$('zS');
+if(on){s.textContent='Zener iletimde: yük 10 V\'ta sabit, fazlası zenerden toprağa';s.className='durum ok';}
+else{s.textContent='Zener kapalı (V < 10 V): devrede yokmuş gibi, gerilim bölücü';s.className='durum wn';}};
+$('zV').addEventListener('input',zn);zn();
+}
+</script>
+<script>
+{
+const g = i => document.getElementById(i);
+const P = {
+ p: "M80 156V40H330V70L430 170H540V195M540 255V290H340A10 10 0 0 0 320 290H200V170H230L330 270V320H80V204",
+ n: "M80 204V320H330V270L430 170H540V195M540 255V290H340A10 10 0 0 0 320 290H200V170H230L330 70V40H80V156"
+};
+const on = {p:["kD1","kD2"], n:["kD3","kD4"]};
+function kp(m){
+  g("kP").setAttribute("d", P[m]);
+  ["kD1","kD2","kD3","kD4"].forEach(id => {
+    const a = on[m].includes(id), e = g(id);
+    e.setAttribute("fill", a ? "var(--cur)" : "var(--bg)");
+    e.setAttribute("stroke", a ? "var(--cur)" : "var(--mute)");
+    e.setAttribute("stroke-width", "3");
+    e.setAttribute("opacity", a ? "1" : ".6");
+  });
+  g("kUst").textContent = m === "p" ? "+" : "−";
+  g("kAlt").textContent = m === "p" ? "−" : "+";
+  g("kYaz").textContent = m === "p" ? "D1 ve D2 iletimde, D3 ve D4 kesimde" : "D3 ve D4 iletimde, D1 ve D2 kesimde";
+  document.querySelectorAll("button[data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === m));
+}
+document.querySelectorAll("button[data-k]").forEach(b => b.addEventListener("click", () => kp(b.dataset.k)));
+kp("p");
+}
+</script>
+</body>
+</html>
