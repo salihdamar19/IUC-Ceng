@@ -42,9 +42,9 @@ Bu sıra tahmin: "final" klasöründe DS5-DS11 var ve hocanın çözdüğü DS-S
 | Çar 23 | Lojik: ikinci çıkmış final, yanlışlar | **14.00 Lojik** | Diferansiyel: 1. mertebe tekrar (2 sa) |
 | Per 24 | Diferansiyel: vize sonrası konular | Veri Yapıları: ağaç, BST, AVL | Veri Yapıları: heap |
 | Cum 25 | | NYP: tasarım kalıpları, SOLID, clean code | NYP: EF Core, LINQ |
-| Cmt 26 | NYP: async, Web API, Repository, katmanlı mimari | Olasılık: Bölüm 5-6, Veri Yapıları: BST, AVL | Diferansiyel: vize tekrarı |
-| Paz 27 | Diferansiyel: Wronskian, sabit katsayılı, özel çözüm, parametrelerin değişimi | Olasılık: Bölüm 7-8, formül kâğıdı | NYP: vaka sorusu + UML |
-| Pzt 28 | NYP tekrar | **15.20 NYP** | Olasılık: karışık soru, Diferansiyel: Laplace |
+| Cmt 26 | NYP: LINQ, EF Core | Olasılık: Bölüm 10 ve 11 (tek kitle), Veri Yapıları: BST, AVL | Diferansiyel: vize tekrarı |
+| Paz 27 | Diferansiyel: Wronskian, sabit katsayılı, özel çözüm, parametrelerin değişimi | Olasılık: Bölüm 11 (iki kitle), Bölüm 13 | NYP: vaka sorusu + UML |
+| Pzt 28 | NYP tekrar | **15.20 NYP** | Olasılık: Bölüm 9, 5-7 tekrarı, formül kâğıdı, Diferansiyel: Laplace |
 | Sal 29 | Olasılık: formül kâğıdı, Z tablosu | **14.00 Olasılık** | Diferansiyel: eski sınav tarzı soru |
 | Çar 30 | **11.10 Diferansiyel** | Veri Yapıları: Dijkstra, hash, min heap | Veri Yapıları: çıkmış final, süreli |
 | Per 31 | **11.10 Veri Yapıları** | Bitti | |
@@ -59,7 +59,7 @@ Bu sıra tahmin: "final" klasöründe DS5-DS11 var ve hocanın çözdüğü DS-S
 - Eksik: 10-14. hafta sunumları (async, Web API, mimari, performans).
 
 **Olasılık.** Vizede 1 yaprak formül kâğıdı, hesap makinesi ve Z tablosu serbestti. Z tablosu finalde de kullanılacak.
-- Eksik: Bölüm 8'den sonrası işlendiyse notları.
+- Bölüm 9, 10, 11 (iki parça) ve 13 geldi. Sınavda t, ki-kare ve F tablosu veriliyor mu, sorulacak.
 
 **Diferansiyel.** Konu listesi geldi (`Diff Denklemler/vize sonrasi.txt.txt`). Çalışma sırası:
 1. Vize tekrarı: ayrılabilir, homojen (y = ux), lineer, tam (exact), Bernoulli. Hoca genel çözümün yanında **tekil çözümü** de soruyor (2022, 2023, 2025).
@@ -79,5 +79,5 @@ Bu sıra tahmin: "final" klasöründe DS5-DS11 var ve hocanın çözdüğü DS-S
 - [x] Diferansiyel vize sonrası konu listesi
 - [ ] Diferansiyel ders notu ya da çıkmış final bul, sınavda Laplace tablosu verilecek mi sor
 - [ ] NYP 10-14. hafta sunumlarını indir (8 ve 9 geldi)
-- [ ] En geç 25 Aralık: Olasılık Bölüm 8 sonrası ve Veri Yapıları hash notlarını bul
-- [ ] Olasılık Z tablosunu bul
+- [ ] Veri Yapıları hash notunu bul
+- [ ] Olasılık Z tablosunu bul; t, ki-kare ve F tablosu veriliyor mu sor
